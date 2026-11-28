@@ -5,12 +5,14 @@ Usage : python traduire_video.py "https://www.youtube.com/watch?v=XXXX" [--sorti
 Sortie : <id>_fr.srt (sous-titres) et <id>_fr.md (texte lisible horodaté).
 """
 import argparse  # lecture des arguments en ligne de commande
+import datetime  # date d'extraction de la transcription
 import os  # accès à la clé API et aux chemins
 import re  # extraction de l'identifiant et parsing des réponses
 import sys  # codes de sortie
 
 import anthropic  # SDK Claude
 from youtube_transcript_api import YouTubeTranscriptApi  # récupération des sous-titres
+from youtube_transcript_api import _errors as yt_err  # classes d'erreur de la bibliothèque
 
 MODELE = "claude-fable-5-2"  # modèle demandé : Fable 5
 TAILLE_LOT = 60  # nombre de segments traduits par appel (garde le contexte cohérent)
@@ -41,8 +43,92 @@ def recuperer_segments(video_id: str):
     return [(s.start, s.duration, s.text.replace("\n", " ").strip()) for s in transcription]
 
 
-def traduire_lot(client, lot):
-    """Traduit un lot de (index, texte) et renvoie un dict index -> traduction."""
+LANGUES_EN = ["en", "en-US", "en-GB"]  # sous-titres anglais acceptés (manuels d'abord, puis automatiques)
+
+
+class SansSousTitres(Exception):
+    """La vidéo n'a aucun sous-titre anglais utilisable (message lisible, code 404)."""
+
+
+class TranscriptionImpossible(Exception):
+    """YouTube ou le réseau empêche la récupération (message lisible, code 502)."""
+
+
+def formater_duree(secondes: float) -> str:
+    """Durée lisible : MM:SS, ou H:MM:SS au-delà d'une heure."""
+    t = int(round(secondes))  # secondes entières
+    h, reste = divmod(t, 3600)
+    m, s = divmod(reste, 60)
+    return f"{h}:{m:02d}:{s:02d}" if h else f"{m:02d}:{s:02d}"
+
+
+def recuperer_transcription(video_id: str) -> dict:
+    """Sous-titres anglais + métadonnées. GRATUIT : n'appelle jamais l'API Anthropic.
+
+    La bibliothèque prend les sous-titres manuels en premier, sinon les automatiques.
+    Lève SansSousTitres ou TranscriptionImpossible avec un message en français.
+    """
+    try:
+        brut = YouTubeTranscriptApi().fetch(video_id, languages=LANGUES_EN)  # réseau : YouTube seulement
+    except (yt_err.NoTranscriptFound, yt_err.TranscriptsDisabled):
+        raise SansSousTitres("Cette vidéo n'a aucun sous-titre anglais (ni manuel, ni automatique).")
+    except (yt_err.VideoUnavailable, yt_err.InvalidVideoId, yt_err.VideoUnplayable):
+        raise TranscriptionImpossible("Vidéo introuvable, privée ou indisponible.")
+    except yt_err.AgeRestricted:
+        raise TranscriptionImpossible("Vidéo soumise à une restriction d'âge : sous-titres inaccessibles sans connexion.")
+    except (yt_err.IpBlocked, yt_err.RequestBlocked, yt_err.PoTokenRequired):
+        raise TranscriptionImpossible("YouTube bloque la requête depuis cette machine (réessayer plus tard).")
+    except yt_err.YouTubeTranscriptApiException as e:  # autre erreur de la bibliothèque
+        raise TranscriptionImpossible(f"Échec de la récupération des sous-titres ({type(e).__name__}).")
+    except OSError as e:  # réseau coupé, DNS...
+        raise TranscriptionImpossible(f"Réseau indisponible ({type(e).__name__}).")
+    segments = [(s.start, s.duration, s.text.replace("\n", " ").strip()) for s in brut]
+    if not segments:
+        raise SansSousTitres("Les sous-titres de cette vidéo sont vides.")
+    fin = segments[-1][0] + segments[-1][1]  # fin du dernier segment
+    return {
+        "id": video_id,
+        "segments": segments,  # [(début, durée, texte)]
+        "automatique": bool(getattr(brut, "is_generated", False)),
+        "langue": getattr(brut, "language_code", "en"),
+        "duree": formater_duree(fin),
+    }
+
+
+def ecrire_transcription_md(info: dict, dossier: str, aujourdhui=None, base: str = None) -> str:
+    """Écrit AAAAMMJJ_<id>_en.md (texte source anglais) ; renvoie le chemin. Pied de page calculé ICI."""
+    jour = aujourdhui or datetime.date.today()
+    import noms  # nom de base commun : AAAAMMJJ_<id>[_<titre-court>]
+    nom = (base or noms.nom_base(info['id'], None, jour)) + "_en.md"  # même base que la fiche, le PDF et le MP3
+    lignes = [
+        "---",
+        f"id: {info['id']}",
+        f"source: https://www.youtube.com/watch?v={info['id']}",  # lien canonique, sans paramètres de suivi
+        f"date_extraction: {jour:%Y-%m-%d}",
+        f"duree: {info['duree']}",
+        f"segments: {len(info['segments'])}",
+        f"sous_titres: {'automatiques' if info['automatique'] else 'manuels'}",
+        f"langue: {info['langue']}",
+        "statut: transcription brute, non vérifiée",
+        "---",
+        "",
+        f"# Transcription anglaise — vidéo {info['id']}",
+        "",
+    ]
+    for debut, _duree, texte in info["segments"]:
+        lignes.append(f"**[{formater_duree(debut)}]** {texte}")  # horodatage de la vidéo
+        lignes.append("")
+    n = len(lignes) + 2  # lignes du fichier final : corps + « --- » + pied de page
+    lignes += ["---", f"*Mise à jour : {jour:%d/%m/%Y} — Fichier : `{nom}` — {n} lignes*"]
+    os.makedirs(dossier, exist_ok=True)  # crée le dossier de sortie si besoin
+    chemin = os.path.join(dossier, nom)
+    with open(chemin, "w", encoding="utf-8") as f:
+        f.write("\n".join(lignes) + "\n")
+    return chemin
+
+
+def traduire_lot(client, lot, usage=None):
+    """Traduit un lot de (index, texte) ; usage(modele, jetons_entree, jetons_sortie) alimente la jauge."""
     entree = "\n".join(f"[{i}] {texte}" for i, texte in lot)  # format numéroté
     reponse = client.messages.create(
         model=MODELE,  # Fable 5
@@ -50,6 +136,9 @@ def traduire_lot(client, lot):
         system=CONSIGNE,  # règles de traduction
         messages=[{"role": "user", "content": entree}],
     )
+    u = getattr(reponse, "usage", None)  # jetons réellement consommés par cet appel
+    if usage and u is not None:
+        usage(MODELE, getattr(u, "input_tokens", 0), getattr(u, "output_tokens", 0))  # coût ajouté au cumul
     texte = "".join(b.text for b in reponse.content if b.type == "text")  # texte brut
     return {int(n): t.strip() for n, t in re.findall(r"^\[(\d+)\]\s*(.*)$", texte, re.M)}
 
@@ -63,13 +152,15 @@ def horodatage_srt(secondes: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-def traduire_segments(client, segments, rappel=None):
-    """Traduit tous les segments par lots ; rappel(fait, total) signale la progression."""
+def traduire_segments(client, segments, rappel=None, usage=None, avant_appel=None):
+    """Traduit tous les segments par lots ; rappel(fait, total) = progression ; avant_appel() peut refuser un appel."""
     traductions = {}  # index -> texte français
     for debut in range(0, len(segments), TAILLE_LOT):
         fin = min(debut + TAILLE_LOT, len(segments))  # borne du lot
         lot = [(i, segments[i][2]) for i in range(debut, fin)]
-        traductions.update(traduire_lot(client, lot))  # traduit le lot
+        if avant_appel:
+            avant_appel()  # ex. budget atteint : lève une exception AVANT de dépenser
+        traductions.update(traduire_lot(client, lot, usage))  # traduit le lot
         if rappel:
             rappel(fin, len(segments))  # progression
     return traductions
@@ -102,7 +193,10 @@ def main() -> int:
     segments = recuperer_segments(video_id)  # [(début, durée, texte)]
     print(f"{len(segments)} segments à traduire avec {MODELE}.")
     client = anthropic.Anthropic()  # lit ANTHROPIC_API_KEY
-    trad = traduire_segments(client, segments, lambda f, t: print(f"  {f}/{t}"))
+    import jauge  # jauge locale (estimation) : la ligne de commande dépense aussi
+    jauge.verifier(False)  # refuse si le budget est déjà atteint
+    trad = traduire_segments(client, segments, lambda f, t: print(f"  {f}/{t}"),
+                             usage=jauge.enregistrer_usage, avant_appel=lambda: jauge.verifier(False))
     srt, md, manquants = construire_sorties(video_id, segments, trad)
 
     os.makedirs(args.sortie, exist_ok=True)  # crée le dossier si besoin

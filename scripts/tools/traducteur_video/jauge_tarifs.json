@@ -1,0 +1,29 @@
+{
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "date_releve": "2026-11-28",
+  "statut": "non vérifié : relevé sur la page officielle, à confirmer par hprzeta dans la Console",
+  "devise_tarifs": "USD",
+  "taux_usd_eur": 1.0,
+  "taux_note": "valeur PRUDENTE (1 US$ compté 1 €, ce qui surestime plutôt la dépense en €) ; à régler par hprzeta, non vérifié",
+  "budget_eur": 12,
+  "seuils": {
+    "orange_pct": 50,
+    "rouge_pct": 80
+  },
+  "note_identifiants": "Identifiants d'API vérifiés le 2026-11-28 sur https://platform.claude.com/docs/en/about-claude/models/overview (colonne « Claude API ID », page lue via un sous-agent) : claude-fable-5-2 et claude-sonnet-5-5. La page des TARIFS, elle, n'affiche que les noms commerciaux ; la correspondance nom -> identifiant repose donc sur la page des modèles.",
+  "modeles": {
+    "claude-fable-5-2": {
+      "nom_page": "Claude Fable 5.2",
+      "entree_usd_par_million": 8,
+      "sortie_usd_par_million": 40
+    },
+    "claude-sonnet-5-5": {
+      "nom_page": "Claude Sonnet 5.5",
+      "entree_usd_par_million": 2,
+      "sortie_usd_par_million": 10
+    }
+  },
+  "modele_fiche": "claude-sonnet-5-5",
+  "fiche_max_tokens": 8000,
+  "fiche_max_caracteres": 120000
+}
