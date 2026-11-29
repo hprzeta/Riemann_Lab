@@ -125,15 +125,18 @@ rotation_secrets(){ # $1 = nom de l'archive qui vient d'etre envoyee
 }
 
 # 6) secrets : archive tar.gz chiffree gpg symetrique (phrase saisie, jamais stockee)
+#    contenu : riemann_handoff/secrets_local + ~/zeta_inventaire/SECRET_LOCAL (ajoute le 29/11/2026) + secrets du projet ignores par git
 j_sec(){
   local src="$HANDOFF/secrets_local" arc="$TMP/secrets_$(date +%Y%m%d).tar.gz.gpg"
   [ -d "$src" ] || { echo "   [!] absent : $src"; return 1; }
   liste_ignores | grep -E "$SECRET_RX" > "$TMP/sec.txt"             # secrets du projet ignores par git
-  echo "   (secrets_local + $(wc -l < "$TMP/sec.txt") fichiers secrets du projet)"
+  local inv="$HOME/zeta_inventaire/SECRET_LOCAL"               # document secret du cluster (29/11/2026) : IP, MAC, empreintes
+  [ -d "$inv" ] || { echo "   [!] absent : $inv"; return 1; }
+  echo "   (secrets_local + SECRET_LOCAL + $(wc -l < "$TMP/sec.txt") fichiers secrets du projet)"
   [ -n "$DRY" ] && { echo "   [simulation] archive non creee"; return 0; }
   echo "   Phrase de passe a saisir (2 fois) :"
   set -o pipefail                                    # un echec de tar ne doit pas etre masque par gpg
-  tar -czf - -C "$HANDOFF" secrets_local -C "$PROJ" -T "$TMP/sec.txt" | gpg --symmetric --cipher-algo AES256 -o "$arc" \
+  tar -czf - --exclude='__pycache__' -C "$HANDOFF" secrets_local -C "$HOME/zeta_inventaire" SECRET_LOCAL -C "$PROJ" -T "$TMP/sec.txt" | gpg --symmetric --cipher-algo AES256 -o "$arc" \
     || { set +o pipefail; rm -f "$arc"; echo "   [X] tar ou chiffrement echoue, rien envoye, rotation sautee"; return 1; }
   set +o pipefail
   local nom_arc rc; nom_arc="$(basename "$arc")"
