@@ -89,14 +89,25 @@ LIBELLES = {
     "zeta-mon-stop": "Clore le suivi d'un run (--code N = code retour).",
     "zeta-mon-fenetres": "Ouvrir les 3 fenêtres de graphiques rangées (sans run).",
     "zeta-mon-fermer": "Fermer les fenêtres de graphiques.",
+    # --- ajouts du 01/12/2026 : observation d'un run, diagnostic, outils (alias de ~/.bashrc) ---
+    "zeta-proc": "Échantillonner les processus d'un run (CSV dans ~/zeta_captures).",
+    "zeta-proc-plot": "Graphique en direct des processus d'un run (fenêtre).",
+    "zeta-log-graph": "6 graphiques PNG tirés du journal d'un run (lecture seule).",
+    "zeta-log-live": "Fenêtre en direct du journal d'un run (à lancer avant le run).",
+    "zeta-diag": "Tableau de bord de diagnostic local (navigateur, lecture seule).",
+    "zeta-diag-stop": "Arrêter le serveur du tableau de diagnostic.",
+    "zeta-cle-installer": "Ranger la clé API dans un fichier privé (terminal normal, pas Claude Code).",
+    "zeta-tools": "Aller dans le dossier scripts/tools.",
 }
 
 # Alias à confirmer avec un avertissement renforcé (sudo, runs lourds, écritures disque)
 SENSIBLES = {"zeta-clone", "zeta-turbo-on", "zeta-turbo-off", "zeta-run",
-             "zeta-distribute", "zeta-update", "zeta-backup-horsgit"}
+             "zeta-distribute", "zeta-update", "zeta-backup-horsgit",
+             "zeta-cle-installer", "zeta-diag-stop"}   # (01/12/2026) clé API ; arrêt d'un processus
 
 # Fonctions monitoring qui ouvrent une fenêtre graphique : à ne PAS lancer pendant un run (écran gelé déjà vu)
-FENETRES = {"zeta-live", "zeta-metrics", "zeta-gue", "zeta-mon-fenetres"}
+FENETRES = {"zeta-live", "zeta-metrics", "zeta-gue", "zeta-mon-fenetres",
+            "zeta-proc-plot", "zeta-log-live"}   # (01/12/2026) fenêtres graphiques ajoutées
 # Fonctions monitoring qui demandent des arguments (saisie proposée avant lancement)
 AVEC_ARGS = {"zeta_set_bg": '"#RRGGBB" ["#RRGGBB"] (guillemets obligatoires)', "zeta-hp": "[commande ssh]", "zeta-acer": "[commande ssh]", "zeta-del": "[commande ssh]",
              "zeta-run-hint": "NOM [CSV|dossier]", "zeta-report": "[dossier_run] [--lang en]",
