@@ -79,9 +79,9 @@ LIBELLES = {
     "zeta-runs": "Lister les derniers runs enregistrés.",
     "zeta-runs-suivre": "Suivre dans git les livrables de monitoring/runs (audit ; --ajouter pour indexer).",
     # --- couleurs de terminal par machine (~/zeta_colors.sh) ---
-    "zeta_set_bg": "Changer le fond (et le texte) du terminal : couleurs #RRGGBB.",
-    "zeta_reset_bg": "Remettre le fond et le texte par défaut du terminal.",
-    "zeta-reset": "Alias de zeta_reset_bg (utile après le plantage d'une session).",
+    "zeta-set-bg": "Changer le fond (et le texte) du terminal : couleurs #RRGGBB.",
+    "zeta-reset-bg": "Remettre le fond et le texte par défaut du terminal.",
+    "zeta-reset": "Alias de zeta-reset-bg (utile après le plantage d'une session).",
     "zeta-hp": "SSH vers PC2 (fond jaune), couleurs remises au retour.",
     "zeta-acer": "SSH vers PC3 (fond bleu clair), couleurs remises au retour.",
     "zeta-del": "SSH vers PC4 (fond noir), couleurs remises au retour.",
@@ -112,7 +112,7 @@ SENSIBLES = {"zeta-clone", "zeta-turbo-on", "zeta-turbo-off", "zeta-run",
 FENETRES = {"zeta-live", "zeta-metrics", "zeta-gue", "zeta-mon-fenetres",
             "zeta-proc-plot", "zeta-log-live"}   # (01/12/2026) fenêtres graphiques ajoutées
 # Fonctions monitoring qui demandent des arguments (saisie proposée avant lancement)
-AVEC_ARGS = {"zeta_set_bg": '"#RRGGBB" ["#RRGGBB"] (guillemets obligatoires)', "zeta-hp": "[commande ssh]", "zeta-acer": "[commande ssh]", "zeta-del": "[commande ssh]",
+AVEC_ARGS = {"zeta-set-bg": '"#RRGGBB" ["#RRGGBB"] (guillemets obligatoires)', "zeta-hp": "[commande ssh]", "zeta-acer": "[commande ssh]", "zeta-del": "[commande ssh]",
              "zeta-run-hint": "NOM [CSV|dossier]", "zeta-report": "[dossier_run] [--lang en]",
              "zeta-mon-exec": "--nom N --type test|prod [--csv X] -- commande", "zeta-mon-start": "--nom N --type test|prod [--pid PID]",
              "zeta-mon-stop": "--code N", "zeta-live": "[csv|dossier]", "zeta-metrics": "[minutes] [refresh_s]", "zeta-gue": "[csv]"}
