@@ -43,7 +43,9 @@ LIBELLES = {
     "zeta-run": "Lancer un run de calcul de zéros (avec turbo).",
     "zeta-turbo-on": "Activer le mode turbo avant un calcul (sudo).",
     "zeta-turbo-off": "Désactiver le mode turbo après un calcul (sudo).",
-    "wg-auto": "Gérer le tunnel WireGuard automatiquement.",
+    "zeta-wg-auto": "Gérer le tunnel WireGuard automatiquement (maison : coupé ; déplacement : monté).",
+    "zeta-vpn-on": "Tunnel WireGuard : wg_auto décide (maison : coupé, déplacement : monté).",
+    "zeta-vpn-off": "Couper le tunnel WireGuard wg0 (sudo ; sans erreur s'il est déjà coupé).",
     "zeta-cluster": "Ouvrir la vue tmux de tout le cluster.",
     "zeta-distribute": "Répartir un run sur plusieurs machines.",
     "zeta-progress-tmux": "Rejoindre la session tmux de progression.",
@@ -103,7 +105,8 @@ LIBELLES = {
 # Alias à confirmer avec un avertissement renforcé (sudo, runs lourds, écritures disque)
 SENSIBLES = {"zeta-clone", "zeta-turbo-on", "zeta-turbo-off", "zeta-run",
              "zeta-distribute", "zeta-update", "zeta-backup-horsgit",
-             "zeta-cle-installer", "zeta-diag-stop"}   # (01/12/2026) clé API ; arrêt d'un processus
+             "zeta-cle-installer", "zeta-diag-stop",
+             "zeta-wg-auto", "zeta-vpn-on", "zeta-vpn-off"}   # tunnel WireGuard : sudo / modifie wg0   # (01/12/2026) clé API ; arrêt d'un processus
 
 # Fonctions monitoring qui ouvrent une fenêtre graphique : à ne PAS lancer pendant un run (écran gelé déjà vu)
 FENETRES = {"zeta-live", "zeta-metrics", "zeta-gue", "zeta-mon-fenetres",
@@ -125,7 +128,7 @@ def lire_alias():
                 continue  # ligne qui n'est pas un alias
             nom, brut = m.group(1), m.group(2)  # nom et valeur brute
             if nom != "zeta" and not nom.startswith("zeta-"):
-                continue  # on ne garde que les alias zêta (pas ll, la, alert, wg-auto...)
+                continue  # on ne garde que les alias zêta (pas ll, la, alert...)
             try:
                 cmd = " ".join(shlex.split(brut))  # retire les guillemets du shell
             except ValueError:
