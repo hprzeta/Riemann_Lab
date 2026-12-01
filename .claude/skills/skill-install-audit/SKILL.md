@@ -5,7 +5,7 @@ description: "Audit de sécurité en lecture seule avant d'installer un skill, u
 
 # skill-install-audit
 
-Version : 1.0 · MAJ : 2026-11-28
+Version : 1.1 · MAJ : 2026-11-28 (rapport en français)
 
 Complète `riemann-security-review` (secrets, Git, `.mcp.json`) : ici, on juge un **objet tiers avant de le laisser entrer**.
 Principe : **on lit, on n'exécute jamais.** Rien n'est installé sans « go install » de hprzeta.
@@ -33,7 +33,7 @@ Principe : **on lit, on n'exécute jamais.** Rien n'est installé sans « go ins
    ✅ rien trouvé après lecture ; ⚠️ présent mais explicable (le dire) ; ❌ à refuser ou à retirer.
    Un « ✅ » sans preuve de lecture n'est pas admis.
 6. **Conclusion** : installer / installer avec retrait de X / refuser. Elle reste une recommandation.
-7. **Rapport en anglais** dans `~/projet_zeta/pdf/audits_skills/audit_skills_AAAAMMJJ/`, sans IP, MAC, chemin `/home/...`, jeton ni e-mail ; pied de page date + nombre de lignes.
+7. **Rapport en français** (règle de hprzeta du 28/11/2026 : tous les rapports sont en français, accents complets) dans `~/projet_zeta/pdf/audits_skills/audit_skills_AAAAMMJJ/`, sans IP, MAC, chemin `/home/...`, jeton ni e-mail ; pied de page date + nombre de lignes.
 8. Après « go install » seulement : installation **épinglée** (commit), licence amont conservée, ligne ajoutée à `MANIFEST.md`.
 
 ## Limites

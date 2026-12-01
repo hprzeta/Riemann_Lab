@@ -21,13 +21,13 @@
 | riemann-phase-c-illinois | — | 8f7301df17764497d16533153f8ca234834d160015b95aa0aec8955addb6315b | ✅ | à renseigner | 2026-11-28 |
 | riemann-proof-status | — | 4b2d7d2fee32a5d980df1fe21d12c928bdbda1626f5553e353f5e99cf7568fae | ✅ | à renseigner | 2026-11-28 |
 | riemann-security-review | — | 647c886ded0274685da271c5a56f84115d89a196616d35e6ef37a2f4c66631bd | ✅ | à renseigner | 2026-11-28 |
-| riemann-site-check | — | e1b41003561efa8baad8188ba05648d8ce88e501a81e312de351f37beb747dfc | ✅ | à renseigner | 2026-11-28 |
+| riemann-site-check | — | 93bca3dae44989d5e0fa513ab408343fe42707cc77b7c6d824e5ca735c15a477 | ✅ | à renseigner | 2026-12-01 |
 | riemann-site-update | — | 1e7aaf1ab46836c25d64ca3e2428accff8ccd6dbf1bebcf967deeafc7743f84e | ✅ | à renseigner | 2026-11-28 |
 | riemann-statistics-gue | — | 0057849a58a371afa81336aa48f4f6245992780f0a17ef83e58450b7fb17c82d | ✅ | à renseigner | 2026-11-28 |
 | riemann-viz | 1.0 | 270189361aee76b425700565fec875545b23aa4152a48c9c1d5ec3220e42b3e1 | ✅ | à renseigner | 2026-11-28 |
 | riemann-wireguard-diagnostic | — | 4f6df18bc05fd4b9532d7d45801402269a3f8200af4ecdc8d23cb83d7efe3ad5 | ✅ | à renseigner | 2026-11-28 |
 | riemann-zeta-diagnostic | — | 38e466f97144d450759205bbb659f2e3d0af5a490e90d1c1354550380edec109 | ✅ | à renseigner | 2026-11-28 |
-| skill-install-audit | 1.0 | ae052dd4205b3a014796ffe4def5a47b22f1592a4eadaf0251518bd985b3f1a6 | ✅ | à renseigner | 2026-11-28 |
+| skill-install-audit | 1.1 | af00cbd761b3054fddd2bfe90b5dcfc4d2f382021c166213fbd45e0f9c7ebdee | ✅ | à renseigner | 2026-12-01 |
 | zeta-token-hygiene | 1.0 | c09cc8164fca19bd3d8771db0d0eb82d25826ffc9b3e49f46d9ba10f471d28cd | ✅ | à renseigner | 2026-11-28 |
 | zeta-video-digest | 1.0 | 31127419a9ac1076de31d143cbc1c62087cb8c7dc63bd3ce1b6755293067b21d | ✅ | à renseigner | 2026-11-28 |
 
@@ -44,4 +44,4 @@ Source : github.com/obra/superpowers · version 7.0.2 · licence MIT · aucun co
 | writing-skills | 7.0.2 | 430ea944cd67cece9c12abbbeb6532d22c89fb24c427fbceb1c85f34798cbc45 | plugin | à renseigner | 2026-11-28 |
 
 ---
-Mis à jour le 2026-11-28 · 47 lignes
+Mis à jour le 2026-12-01 · 47 lignes
