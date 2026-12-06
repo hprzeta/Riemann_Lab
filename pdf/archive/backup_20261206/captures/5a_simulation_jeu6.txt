@@ -1,0 +1,32 @@
+==============================================
+ zeta-backup-horsgit  [SIMULATION]
+==============================================
+ 1) md/
+ 2) memoire Claude
+ 3) suivi (riemann_handoff, sans secrets)
+ 4) fichiers non suivis par git
+ 5) calculs legers (< 200 Ko)
+ 6) secrets (chiffres gpg, phrase demandee)
+ 7) config locale (~/.config/zeta)
+ 8) fichiers ignores par git (non secrets)
+ a) TOUT sauf secrets (1 a 5, 7 et 8)
+ d) basculer simulation / envoi reel
+ q) quitter
+ Choix :    (secrets_local + SECRET_LOCAL + 37 fichiers secrets du projet)
+   pre-controle : 0 chemin manquant
+   [simulation] archive non creee
+==============================================
+ zeta-backup-horsgit  [SIMULATION]
+==============================================
+ 1) md/
+ 2) memoire Claude
+ 3) suivi (riemann_handoff, sans secrets)
+ 4) fichiers non suivis par git
+ 5) calculs legers (< 200 Ko)
+ 6) secrets (chiffres gpg, phrase demandee)
+ 7) config locale (~/.config/zeta)
+ 8) fichiers ignores par git (non secrets)
+ a) TOUT sauf secrets (1 a 5, 7 et 8)
+ d) basculer simulation / envoi reel
+ q) quitter
+ Choix : SIMULATION : rien envoye (1 jeu(x) simule(s)).
