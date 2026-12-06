@@ -80,7 +80,7 @@ j_ns(){
 # ailleurs ou reconstructibles : zeta_env, calculs/ (jeu 5), wiki (depot a part), logs/ (cron 01h50
 # vers PC3 puis Proton), md/ (jeu 1), caches Python.
 liste_ignores(){
-  ( cd "$PROJ" && git ls-files --others --ignored --exclude-standard ) \
+  ( cd "$PROJ" && git ls-files -z --others --ignored --exclude-standard ) | tr '\0' '\n' \
     | grep -vE '^(zeta_env|calculs|Riemann_Lab\.wiki|logs|md)/|^src/calculs/optimisation/calculs/|__pycache__|\.pyc$|^\.claude/scheduled_tasks'
 }
 # Motif des fichiers SECRETS parmi les ignores (ceux-la partent seulement chiffres, jeu 6)
@@ -133,6 +133,13 @@ j_sec(){
   local inv="$HOME/zeta_inventaire/SECRET_LOCAL"               # document secret du cluster (29/11/2026) : IP, MAC, empreintes
   [ -d "$inv" ] || { echo "   [!] absent : $inv"; return 1; }
   echo "   (secrets_local + SECRET_LOCAL + $(wc -l < "$TMP/sec.txt") fichiers secrets du projet)"
+  # Pre-controle (C2, 06/12/2026) : lister TOUS les chemins manquants d'un coup AVANT la phrase de passe
+  local manq=0 chemin                                # compteur de chemins introuvables
+  while IFS= read -r chemin; do                      # un chemin par ligne (noms avec espaces permis)
+    [ -e "$PROJ/$chemin" ] || { echo "   [X] chemin introuvable : $chemin"; manq=$((manq + 1)); }
+  done < "$TMP/sec.txt"
+  if [ "$manq" -gt 0 ]; then echo "   [X] $manq chemin(s) manquant(s) : rien chiffre, rien envoye, phrase non demandee"; return 1; fi
+  echo "   pre-controle : 0 chemin manquant"
   [ -n "$DRY" ] && { echo "   [simulation] archive non creee"; return 0; }
   echo "   Phrase de passe a saisir (2 fois) :"
   set -o pipefail                                    # un echec de tar ne doit pas etre masque par gpg
@@ -180,21 +187,36 @@ if [ "$AUTO" -eq 1 ]; then                           # mode cron : pas de menu
   echo "=== $(date -Iseconds) END horsgit (code $RC_AUTO) ==="
   exit "$RC_AUTO"
 fi
+ECHEC=0; REEL=0; SIMU=0                              # C3 (06/12/2026) : bilan reel de la session
+lance(){ # lance un jeu et memorise son issue (le succes se mesure, il ne se suppose pas)
+  if [ -n "$DRY" ]; then SIMU=$((SIMU + 1)); else REEL=$((REEL + 1)); fi   # mode au moment du lancement
+  "$@" || ECHEC=$((ECHEC + 1))                       # un jeu en echec est compte
+}
 while true; do
   menu; read -r c || break
   case "$c" in
-    1) j_md ;;
-    2) j_mem ;;
-    3) j_suivi ;;
-    4) j_ns ;;
-    5) j_calc ;;
-    6) j_sec ;;
-    7) j_cfg ;;
-    8) j_ign ;;
-    a|A) j_md; j_mem; j_suivi; j_ns; j_calc; j_cfg; j_ign ;;
+    1) lance j_md ;;
+    2) lance j_mem ;;
+    3) lance j_suivi ;;
+    4) lance j_ns ;;
+    5) lance j_calc ;;
+    6) lance j_sec ;;
+    7) lance j_cfg ;;
+    8) lance j_ign ;;
+    a|A) for j in j_md j_mem j_suivi j_ns j_calc j_cfg j_ign; do lance "$j"; done ;;
     d) [ -n "$DRY" ] && DRY="" || DRY="--dry-run" ;;
     q|Q) break ;;
     *) echo "choix invalide" ;;
   esac
 done
-echo "Termine. Verification : rclone lsd $REMOTE"
+# Message final honnete : echec > simulation > rien lance > succes reel
+if [ "$ECHEC" -gt 0 ]; then
+  echo "TERMINE AVEC ERREUR : $ECHEC jeu(x) en echec (voir [X] / [!] ci-dessus). Ne pas considerer la sauvegarde comme faite."
+  exit 1
+elif [ "$REEL" -eq 0 ] && [ "$SIMU" -gt 0 ]; then
+  echo "SIMULATION : rien envoye ($SIMU jeu(x) simule(s))."
+elif [ "$REEL" -eq 0 ]; then
+  echo "Aucun jeu lance : rien envoye."
+else
+  echo "Termine : $REEL jeu(x) envoye(s) sans erreur, $SIMU simule(s). Verification : rclone lsd $REMOTE"
+fi
