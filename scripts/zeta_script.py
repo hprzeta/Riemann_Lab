@@ -100,10 +100,11 @@ LIBELLES = {
     "zeta-diag-stop": "Arrêter le serveur du tableau de diagnostic.",
     "zeta-cle-installer": "Ranger la clé API dans un fichier privé (terminal normal, pas Claude Code).",
     "zeta-tools": "Aller dans le dossier scripts/tools.",
+    "zeta-scan-tel": "Copier les nouveaux fichiers d'un lot du téléphone (demande avant d'écrire).",  # 07/12/2026
 }
 
 # Alias à confirmer avec un avertissement renforcé (sudo, runs lourds, écritures disque)
-SENSIBLES = {"zeta-clone", "zeta-turbo-on", "zeta-turbo-off", "zeta-run",
+SENSIBLES = {"zeta-scan-tel", "zeta-clone", "zeta-turbo-on", "zeta-turbo-off", "zeta-run",
              "zeta-distribute", "zeta-update", "zeta-backup-horsgit",
              "zeta-cle-installer", "zeta-diag-stop",
              "zeta-wg-auto", "zeta-vpn-on", "zeta-vpn-off"}   # tunnel WireGuard : sudo / modifie wg0   # (01/12/2026) clé API ; arrêt d'un processus
@@ -113,7 +114,7 @@ FENETRES = {"zeta-live", "zeta-metrics", "zeta-gue", "zeta-mon-fenetres",
             "zeta-proc-plot", "zeta-log-live"}   # (01/12/2026) fenêtres graphiques ajoutées
 # Fonctions monitoring qui demandent des arguments (saisie proposée avant lancement)
 AVEC_ARGS = {"zeta-set-bg": '"#RRGGBB" ["#RRGGBB"] (guillemets obligatoires)', "zeta-hp": "[commande ssh]", "zeta-acer": "[commande ssh]", "zeta-del": "[commande ssh]",
-             "zeta-run-hint": "NOM [CSV|dossier]", "zeta-report": "[dossier_run] [--lang en]",
+             "zeta-run-hint": "NOM [CSV|dossier]", "zeta-scan-tel": "[--dry-run] N [N...] (N = numéro de lot)", "zeta-report": "[dossier_run] [--lang en]",
              "zeta-mon-exec": "--nom N --type test|prod [--csv X] -- commande", "zeta-mon-start": "--nom N --type test|prod [--pid PID]",
              "zeta-mon-stop": "--code N", "zeta-live": "[csv|dossier]", "zeta-metrics": "[minutes] [refresh_s]", "zeta-gue": "[csv]"}
 
