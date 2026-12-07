@@ -27,4 +27,4 @@
 - `.claude/rules/telandroid.md` mis à jour (commande `zeta-scan-tel`), dans un second commit après `c131a6f`.
 
 ---
-Mis à jour le 2026-12-07 — hprzeta — local uniquement — 30 lignes
+Mis à jour le 2026-12-07 — hprzeta — publié sur Riemann_Lab_IA (`c131a6f`, `6597f9f`) — 30 lignes
