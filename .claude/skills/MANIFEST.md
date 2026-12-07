@@ -2,7 +2,7 @@
 
 > Référence = dépôt `.claude/skills/` (D9). Copie = compte claude.ai. Aucune copie dans les projets claude.ai.
 > **Hash** = SHA-256 du **corps** de `SKILL.md` (sans frontmatter, espaces de fin de ligne et lignes vides finales retirés) : le compte ne conserve que `name` et `description`, un hash du fichier entier divergerait à tort.
-> **Colonne compte** : à remplir **à la main** avec le hash fourni par claude.ai après l'ajout ; le script ne peut pas lire le compte. **Relevé du 01/12/2026** : hash du corps lu dans la copie synchronisée du compte (`~/.claude/skills/synced/`, synchronisée le jour même) ; « — » = skill absent du compte. **Relevé du 07/12/2026** : 20 skills sur 20 identiques au dépôt (copies synchronisées sous `~/.claude/plugins/synced/`).
+> **Colonne compte** : à remplir **à la main** avec le hash fourni par claude.ai après l'ajout ; le script ne peut pas lire le compte. **Relevé du 01/12/2026** : hash du corps lu dans la copie synchronisée du compte (`~/.claude/skills/synced/`, synchronisée le jour même) ; « — » = skill absent du compte. **Relevé du 07/12/2026 (soir)** : 19 skills dans le compte (18 `riemann-*` + `grilling`), identiques à `Riemann_Lab_IA` `2e45777` (name, description, corps) ; comparaison faite par claude.ai, rapportée par hprzeta. `grill-me` : retiré du compte, gardé dans le dépôt (D19/D23).
 > **Règle de mise à jour** : modifier d'abord dans le dépôt, puis repasser dans le compte, puis mettre à jour ce manifeste. Jamais l'inverse sans le dire.
 > Contrôle : `scripts/skills_manifest_check.sh` (lecture seule, sans réseau, code non nul si dérive).
 
@@ -10,7 +10,7 @@
 
 | nom | version | hash du corps | dépôt | compte | date |
 |---|---|---|---|---|---|
-| grill-me | — | 6fdf7bfbe182b2985e41328028aa565b457a160d1e7ae7853c7ad0d101bb5bdc | ✅ | 6fdf7bfbe182b2985e41328028aa565b457a160d1e7ae7853c7ad0d101bb5bdc | 2026-12-07 |
+| grill-me | — | 6fdf7bfbe182b2985e41328028aa565b457a160d1e7ae7853c7ad0d101bb5bdc | ✅ | — | 2026-12-07 |
 | grilling | — | 523ab62b7f2241838c2f4168505cc77e498759f0897e42eac25fc2a4a6783bc6 | ✅ | 523ab62b7f2241838c2f4168505cc77e498759f0897e42eac25fc2a4a6783bc6 | 2026-11-28 |
 | riemann-agent-bridge | — | a5605585e8817aab3b871c126b5dc5f2564e9bbaaf79bdb605b5605e0644c1fb | ✅ | a5605585e8817aab3b871c126b5dc5f2564e9bbaaf79bdb605b5605e0644c1fb | 2026-11-28 |
 | riemann-bastion-hardening | — | 9a074161563ef7544a136a9cb269a4fa8fbadc2fce264e4f79b9d72ca6f33f4a | ✅ | 9a074161563ef7544a136a9cb269a4fa8fbadc2fce264e4f79b9d72ca6f33f4a | 2026-11-28 |
@@ -23,10 +23,10 @@
 | riemann-security-review | — | 647c886ded0274685da271c5a56f84115d89a196616d35e6ef37a2f4c66631bd | ✅ | 647c886ded0274685da271c5a56f84115d89a196616d35e6ef37a2f4c66631bd | 2026-11-28 |
 | riemann-site-check | — | 93bca3dae44989d5e0fa513ab408343fe42707cc77b7c6d824e5ca735c15a477 | ✅ | 93bca3dae44989d5e0fa513ab408343fe42707cc77b7c6d824e5ca735c15a477 | 2026-12-07 |
 | riemann-site-update | — | 1e7aaf1ab46836c25d64ca3e2428accff8ccd6dbf1bebcf967deeafc7743f84e | ✅ | 1e7aaf1ab46836c25d64ca3e2428accff8ccd6dbf1bebcf967deeafc7743f84e | 2026-11-28 |
-| riemann-skill-install-audit | 1.1 | b25dd3d1df0588954985aa135bfd00c949c4d65b876d4091f9844beaf9918c52 | ✅ | — | 2026-12-07 |
+| riemann-skill-install-audit | 1.1 | b25dd3d1df0588954985aa135bfd00c949c4d65b876d4091f9844beaf9918c52 | ✅ | b25dd3d1df0588954985aa135bfd00c949c4d65b876d4091f9844beaf9918c52 | 2026-12-07 |
 | riemann-statistics-gue | — | 0057849a58a371afa81336aa48f4f6245992780f0a17ef83e58450b7fb17c82d | ✅ | 0057849a58a371afa81336aa48f4f6245992780f0a17ef83e58450b7fb17c82d | 2026-11-28 |
-| riemann-token-hygiene | 1.1 | 2ef9c86bd753018917c77c5ece2f7c23e3d03333bfd0ce0e516f272386049365 | ✅ | — | 2026-12-07 |
-| riemann-video-digest | 1.0 | 01dff7c9111aaa2f2d78ff61808aedf065c065057d411a9739bbd576006eb0d2 | ✅ | — | 2026-12-07 |
+| riemann-token-hygiene | 1.1 | 2ef9c86bd753018917c77c5ece2f7c23e3d03333bfd0ce0e516f272386049365 | ✅ | 2ef9c86bd753018917c77c5ece2f7c23e3d03333bfd0ce0e516f272386049365 | 2026-12-07 |
+| riemann-video-digest | 1.0 | 01dff7c9111aaa2f2d78ff61808aedf065c065057d411a9739bbd576006eb0d2 | ✅ | 01dff7c9111aaa2f2d78ff61808aedf065c065057d411a9739bbd576006eb0d2 | 2026-12-07 |
 | riemann-viz | 1.0 | 270189361aee76b425700565fec875545b23aa4152a48c9c1d5ec3220e42b3e1 | ✅ | 270189361aee76b425700565fec875545b23aa4152a48c9c1d5ec3220e42b3e1 | 2026-12-07 |
 | riemann-wireguard-diagnostic | — | 4f6df18bc05fd4b9532d7d45801402269a3f8200af4ecdc8d23cb83d7efe3ad5 | ✅ | 4f6df18bc05fd4b9532d7d45801402269a3f8200af4ecdc8d23cb83d7efe3ad5 | 2026-11-28 |
 | riemann-zeta-diagnostic | — | 38e466f97144d450759205bbb659f2e3d0af5a490e90d1c1354550380edec109 | ✅ | 38e466f97144d450759205bbb659f2e3d0af5a490e90d1c1354550380edec109 | 2026-11-28 |
