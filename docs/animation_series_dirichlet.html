@@ -187,8 +187,10 @@ document.addEventListener("DOMContentLoaded", function () {
     throwOnError: false
   });
   drawAll();
-  document.getElementById('nblignes').textContent =
-    document.documentElement.outerHTML.split('\n').length;
+  // Compte les lignes du fichier source, pas de la page après rendu des formules
+  fetch(location.href).then(r => r.text()).then(src => {
+    document.getElementById('nblignes').textContent = src.split('\n').length - 1;
+  });
 });
 
 /* ζ(σ) réel par série de Dirichlet (σ > 1) ou η alternée (σ > 0, σ ≠ 1) */
