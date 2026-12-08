@@ -114,7 +114,7 @@ FENETRES = {"zeta-live", "zeta-metrics", "zeta-gue", "zeta-mon-fenetres",
             "zeta-proc-plot", "zeta-log-live"}   # (01/12/2026) fenêtres graphiques ajoutées
 # Fonctions monitoring qui demandent des arguments (saisie proposée avant lancement)
 AVEC_ARGS = {"zeta-set-bg": '"#RRGGBB" ["#RRGGBB"] (guillemets obligatoires)', "zeta-hp": "[commande ssh]", "zeta-acer": "[commande ssh]", "zeta-del": "[commande ssh]",
-             "zeta-run-hint": "NOM [CSV|dossier]", "zeta-scan-tel": "[--dry-run] N [N...] (N = numéro de lot)", "zeta-report": "[dossier_run] [--lang en]",
+             "zeta-run-hint": "NOM [CSV|dossier]", "zeta-scan-tel": "[--dry-run] [N | CaptureLotN | ScreenLotN ...] (sans lot : choix)", "zeta-report": "[dossier_run] [--lang en]",
              "zeta-mon-exec": "--nom N --type test|prod [--csv X] -- commande", "zeta-mon-start": "--nom N --type test|prod [--pid PID]",
              "zeta-mon-stop": "--code N", "zeta-live": "[csv|dossier]", "zeta-metrics": "[minutes] [refresh_s]", "zeta-gue": "[csv]"}
 
