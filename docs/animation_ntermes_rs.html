@@ -70,13 +70,22 @@
   .pie-legend { display: flex; flex-direction: column; gap: 6px; font-size: 0.83rem; }
   .pie-legend span { display: flex; align-items: center; gap: 8px; color: #c9d1d9; }
   .pie-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+  /* Mobile : curseurs sur deux lignes, formules longues défilantes (D11) */
+  @media (max-width: 520px) {
+    .ctrl { flex-wrap: wrap; }
+    .ctrl span:first-child { min-width: 0; flex-basis: 100%; }
+    input[type=range] { min-width: 0; }
+    .pie-wrap { flex-wrap: wrap; }
+    .pie-legend { min-width: 0; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; }
+  }
 </style>
 </head>
 <body>
 
 <div class="meta">
   <span>Riemann_Lab — Cours animé · Coût RS et bottleneck illinois_C</span>
-  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 11 juin 2026</span>
+  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 8 décembre 2026</span>
 </div>
 
 <h1>Coût RS — N_termes et bottleneck illinois_C</h1>
@@ -190,7 +199,7 @@
 
 <div class="meta" style="margin-top:2rem;margin-bottom:0;">
   <span>Riemann_Lab · branche Riemann_Lab_IA · <code>docs/animation_ntermes_rs.html</code></span>
-  <span>Mise à jour : 11 juin 2026 · Auteur : <b style="color:#c9d1d9">hprzeta</b> · <span id="nblignes"></span> lignes</span>
+  <span>Mise à jour : 8 décembre 2026 · Auteur : <b style="color:#c9d1d9">hprzeta</b> · <span id="nblignes"></span> lignes</span>
 </div>
 
 <script>

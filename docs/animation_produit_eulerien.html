@@ -66,13 +66,22 @@
   .readout-label { color: #8b949e; }
   .readout-val   { color: #e6edf3; font-weight: 600; }
   ul { color: #c9d1d9; font-size: 0.95rem; margin-left: 1.5rem; margin-bottom: 0.8rem; }
+  /* Mobile : curseurs sur deux lignes, formules longues défilantes (D11) */
+  @media (max-width: 520px) {
+    .ctrl { flex-wrap: wrap; }
+    .ctrl span:first-child { min-width: 0; flex-basis: 100%; }
+    input[type=range] { min-width: 0; }
+    .pie-wrap { flex-wrap: wrap; }
+    .pie-legend { min-width: 0; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; }
+  }
 </style>
 </head>
 <body>
 
 <div class="meta">
   <span>Riemann_Lab — Cours animé · Produit eulérien</span>
-  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 6 juin 2026</span>
+  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 8 décembre 2026</span>
 </div>
 
 <h1>Le produit eulérien $\zeta(s) = \displaystyle\prod_{p\,\text{premier}} \frac{1}{1-p^{-s}}$</h1>
@@ -147,7 +156,7 @@
 
 <div class="meta" style="margin-top:2rem;margin-bottom:0;">
   <span>Riemann_Lab · branche Riemann_Lab_IA · <code>docs/animation_produit_eulerien.html</code></span>
-  <span>Mise à jour : 6 juin 2026 · Auteur : <b style="color:#c9d1d9">hprzeta</b> · <span id="nblignes"></span> lignes</span>
+  <span>Mise à jour : 8 décembre 2026 · Auteur : <b style="color:#c9d1d9">hprzeta</b> · <span id="nblignes"></span> lignes</span>
 </div>
 
 <script>

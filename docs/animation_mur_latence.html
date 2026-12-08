@@ -83,6 +83,15 @@
   .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.78rem; color: #8b949e; margin-top: 0.7rem; }
   .legend span { display: flex; align-items: center; gap: 6px; }
   .dot { width: 10px; height: 10px; border-radius: 2px; }
+  /* Mobile : curseurs sur deux lignes, formules longues défilantes (D11) */
+  @media (max-width: 520px) {
+    .ctrl { flex-wrap: wrap; }
+    .ctrl span:first-child { min-width: 0; flex-basis: 100%; }
+    input[type=range] { min-width: 0; }
+    .pie-wrap { flex-wrap: wrap; }
+    .pie-legend { min-width: 0; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; }
+  }
 </style>
 </head>
 <body>
@@ -90,7 +99,7 @@
 <!-- ══════════════ EN-TÊTE (date + auteur) ══════════════ -->
 <div class="meta">
   <span>Riemann_Lab — Cours animé n°2 · Phase Optimisation</span>
-  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 2 juin 2026</span>
+  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 8 décembre 2026</span>
 </div>
 
 <h1>Le mur de latence</h1>
@@ -201,7 +210,7 @@
 <!-- ══════════════ PIED DE PAGE (date + auteur + nb lignes) ══════════════ -->
 <div class="meta" style="margin-top:2rem;margin-bottom:0;">
   <span>Riemann_Lab · branche Riemann_Lab_IA · <code>docs/animation_mur_latence.html</code></span>
-  <span>Mise à jour : 2 juin 2026 · Auteur : <b style="color:#c9d1d9">hprzeta</b> · <span id="nblignes">361</span> lignes</span>
+  <span>Mise à jour : 8 décembre 2026 · Auteur : <b style="color:#c9d1d9">hprzeta</b> · <span id="nblignes">370</span> lignes</span>
 </div>
 
 <script>
