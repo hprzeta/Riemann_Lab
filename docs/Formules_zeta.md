@@ -1506,8 +1506,8 @@ Gain v10 → v12 : $64 / 4.7 \approx \times 13.6$ par zéro · $\times 16.9$ sur
 
 ### Résultats v12 mesurés (T=100 000, 2026-06-13)
 
-- 138 069 zéros · **0 manquant** · **8.8 min** · **Turing COMPLET ✅** · **LMFDB 20/20 ✅**
-- Gain vs v10 : ×2.69 direct (T=100k) · ×16.9 (benchmark T=10k vs Z_arb pur)
+- 138 069 zéros · **0 manquant** · **9.2 min** · **Turing COMPLET ✅** · **LMFDB 20/20 ✅**
+- Gain vs v10 : ×2.58 direct (T=100k) · ×16.9 (benchmark T=10k vs Z_arb pur)
 - Phase 1 utilisée : 99.94 % · Fallback mpmath : 0.06 % (t < 200)
 
 ---
@@ -1776,4 +1776,4 @@ Objectif 1 reste validé. Test discriminant proposé (instrumentation
 `scan_arb.c`, $N$ calculé vs $N$ exact) non exécuté à ce jour.
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · 8 août 2026 (§31 Z_arb précision fixe v16) · 18 août 2026 (§32 résolution de grille et comptage — loi GUE, formule maîtresse M, variance de Selberg) · **6 septembre 2026 (§33 — cause du déficit établie : fragilité RS à bas t, ULP et GUE réfutés par test A/B)** · 1 1779 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux)*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 3 juin 2026 (§19–21) · 6 juin 2026 (§22) · 9 juin 2026 (§25) · 10 juin 2026 (§23 STEP adaptatif) · 11 juin 2026 (§24 benchmark v8 plancher i7) · 12 juin 2026 (§27 Brent C/mpfr v9) · 13 juin 2026 (§28 Illinois hybride 2-phases v12) · 15 juin 2026 (§29 découpage fenêtres T) · 4 juillet 2026 (§30 biais Z_rs + SEUIL_1NEWTON v15) · 8 août 2026 (§31 Z_arb précision fixe v16) · 18 août 2026 (§32 résolution de grille et comptage — loi GUE, formule maîtresse M, variance de Selberg) · **6 septembre 2026 (§33 — cause du déficit établie : fragilité RS à bas t, ULP et GUE réfutés par test A/B)** · 1779 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux) · 8 décembre 2026 (durée v12 à T=100 000 recalée sur le journal)*
