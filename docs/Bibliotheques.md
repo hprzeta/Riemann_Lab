@@ -689,7 +689,7 @@ avec :
 
 | Indicateur | Valeur |
 |---|---|
-| Zéros | ~138 080 / 138 069 attendus |
+| Zéros | 138 069 / 138 069 attendus |
 | Manquants | **0 ✅** |
 | Durée | **8.8 min** (vs 23.7 min v10) |
 | Gain vs v10 | **×2.69** direct · **×16.9** benchmark |
@@ -969,4 +969,4 @@ synthèse mathématique).
 | Turing (1953) / Backlund (1914) — $N(T)=\theta(T)/\pi+1+S(T)$ | méthode exacte | Comptage exact validant/réfutant la complétude d'un run (`valider_turing()`, §19 ci-dessus) |
 
 ---
-*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · 12 juin 2026 (§16 brent_mpfr.c + sudoers) · 4 juillet 2026 (§17 cache RS + Phase 2 adaptative v14/v15, condition Obj2 ✅) · 6 juillet 2026 (§17 dédupliqué — dérivation SEUIL_1NEWTON renvoyée vers Formules_zeta §30, source canonique) · 8 août 2026 (§18 v16 — Z_arb précision fixe acb_dirichlet_hardy_z, headers FLINT vendorisés, Obj2 amélioré à 1.6 min) · 18 août 2026 (§19 — deux estimateurs N(T), piège de comparaison documenté) · **6 septembre 2026 (§20 — références théoriques du diagnostic déficit bas-t)** · 972 lignes*
+*Auteur : hprzeta — Riemann_Lab — Mise à jour : 6 juin 2026 (§15 ajouté) · 9 juin 2026 (§12 mis à jour, VALIDÉ ×27) · 10 juin 2026 (résultats runs Arb §12) · 12 juin 2026 (§16 brent_mpfr.c + sudoers) · 4 juillet 2026 (§17 cache RS + Phase 2 adaptative v14/v15, condition Obj2 ✅) · 6 juillet 2026 (§17 dédupliqué — dérivation SEUIL_1NEWTON renvoyée vers Formules_zeta §30, source canonique) · 8 août 2026 (§18 v16 — Z_arb précision fixe acb_dirichlet_hardy_z, headers FLINT vendorisés, Obj2 amélioré à 1.6 min) · 18 août 2026 (§19 — deux estimateurs N(T), piège de comparaison documenté) · **6 septembre 2026 (§20 — références théoriques du diagnostic déficit bas-t)** · 972 lignes · 8 décembre 2026 (nombres de zéros recalés sur les journaux)*
