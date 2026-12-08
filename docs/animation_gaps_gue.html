@@ -71,13 +71,22 @@
   .bar-track { flex: 1; background: #21262d; border-radius: 4px; height: 18px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 4px; transition: width 1.2s cubic-bezier(.4,0,.2,1); width: 0; }
   .bar-count { min-width: 120px; font-family: ui-monospace, monospace; font-size: 0.82rem; }
+  /* Mobile : curseurs sur deux lignes, formules longues défilantes (D11) */
+  @media (max-width: 520px) {
+    .ctrl { flex-wrap: wrap; }
+    .ctrl span:first-child { min-width: 0; flex-basis: 100%; }
+    input[type=range] { min-width: 0; }
+    .pie-wrap { flex-wrap: wrap; }
+    .pie-legend { min-width: 0; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; }
+  }
 </style>
 </head>
 <body>
 
 <div class="meta">
   <span>Riemann_Lab — Cours animé · Gaps GUE et choix de STEP</span>
-  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 11 juin 2026</span>
+  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 8 décembre 2026</span>
 </div>
 
 <h1>Distribution des gaps — GUE vs STEP</h1>
@@ -186,7 +195,7 @@
 
 <div class="meta" style="margin-top:2rem;margin-bottom:0;">
   <span>Riemann_Lab · branche Riemann_Lab_IA · <code>docs/animation_gaps_gue.html</code></span>
-  <span>Mise à jour : 11 juin 2026 · Auteur : <b style="color:#c9d1d9">hprzeta</b> · <span id="nblignes"></span> lignes</span>
+  <span>Mise à jour : 8 décembre 2026 · Auteur : <b style="color:#c9d1d9">hprzeta</b> · <span id="nblignes"></span> lignes</span>
 </div>
 
 <script>

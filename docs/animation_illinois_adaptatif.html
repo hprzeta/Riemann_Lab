@@ -79,13 +79,22 @@
     background: #161b22; color: #8b949e; cursor: pointer; font-size: 0.83rem;
   }
   .btn-toggle.active { background: #7F77DD22; border-color: #7F77DD; color: #7F77DD; }
+  /* Mobile : curseurs sur deux lignes, formules longues défilantes (D11) */
+  @media (max-width: 520px) {
+    .ctrl { flex-wrap: wrap; }
+    .ctrl span:first-child { min-width: 0; flex-basis: 100%; }
+    input[type=range] { min-width: 0; }
+    .pie-wrap { flex-wrap: wrap; }
+    .pie-legend { min-width: 0; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; }
+  }
 </style>
 </head>
 <body>
 
 <div class="meta">
   <span>Riemann_Lab — Cours animé · Illinois adaptatif v7</span>
-  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 11 juin 2026</span>
+  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 8 décembre 2026</span>
 </div>
 
 <h1>Illinois adaptatif — v7 : 2 phases de calcul</h1>
