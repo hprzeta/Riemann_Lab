@@ -74,6 +74,15 @@
     background: #1D9E75; color: #0d1117;
     transition: background 0.2s, color 0.2s;
   }
+  /* Mobile : curseurs sur deux lignes, formules longues défilantes (D11) */
+  @media (max-width: 520px) {
+    .ctrl { flex-wrap: wrap; }
+    .ctrl span:first-child { min-width: 0; flex-basis: 100%; }
+    input[type=range] { min-width: 0; }
+    .pie-wrap { flex-wrap: wrap; }
+    .pie-legend { min-width: 0; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; }
+  }
 </style>
 </head>
 <body>
@@ -81,7 +90,7 @@
 <!-- ══════════════ EN-TÊTE ══════════════ -->
 <div class="meta">
   <span>Riemann_Lab — Cours animé n°3 · Zéros non-triviaux</span>
-  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 12 novembre 2026</span>
+  <span>Auteur : <b style="color:#c9d1d9">hprzeta</b> · Mise à jour : 8 décembre 2026</span>
 </div>
 
 <h1>Les zéros non-triviaux de $\zeta$</h1>
@@ -176,7 +185,7 @@
 <!-- ══════════════ PIED DE PAGE ══════════════ -->
 <div class="meta" style="margin-top:2rem;margin-bottom:0;">
   <span>Riemann_Lab · branche Riemann_Lab_IA · <code>docs/animation_zeros_non_triviaux.html</code></span>
-  <span>Mise à jour : 12 novembre 2026 · Auteur : <b style="color:#c9d1d9">hprzeta</b> · <span id="nblignes"></span> lignes</span>
+  <span>Mise à jour : 8 décembre 2026 · Auteur : <b style="color:#c9d1d9">hprzeta</b> · <span id="nblignes"></span> lignes</span>
 </div>
 
 <script>
