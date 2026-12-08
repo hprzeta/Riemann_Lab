@@ -1,6 +1,6 @@
 # ~/projet_zeta/CLAUDE.md — Contexte projet Riemann_Lab
 > **Fichier :** CLAUDE.md - **Dossier :** racine repo (`~/projet_zeta/`)
-> **Branche :** Riemann_Lab_C (source) -> sync main - IA - Test - **Auteur :** hprzeta - **MAJ :** 2026-11-11
+> **Branche :** Riemann_Lab_C (source) -> sync main - IA - Test - **Auteur :** hprzeta - **MAJ :** 2026-12-08
 
 ---
 
@@ -48,15 +48,16 @@ Long terme (Objectif 2) : agent IA autonome de recherche mathématique.
 Surveiller en permanence le pourcentage affiché en bas :
 `XX% · YYmin restantes · ZZ% until auto-compact`
 
-| Seuil | Action automatique SANS attendre d'instruction |
+| Seuil | Action automatique SANS attendre d'instruction (aucune commande git d'écriture) |
 |---|---|
-| **50 %** | `git add -A && git commit -m "wip: checkpoint auto [description]"` |
-| **70 %** | `git push origin [branche]` + créer `docs/session_checkpoint_YYYYMMDD.md` |
+| **50 %** | Écrire un point de passage local `md/session_checkpoint_AAAAMMJJ.md` (dossier hors git) |
+| **70 %** | Montrer `git status` et proposer « go commit » puis « go push » |
 | **80 %** | Arrêt complet — ne plus lancer de nouvelles tâches |
-| **"11 % until auto-compact"** | STOP immédiat — push + rapport court + exit |
+| **"11 % until auto-compact"** | STOP immédiat — rapport court dans le Handoff local |
 
 **Auto-compact** = résumé automatique de l'historique quand le contexte est plein.
-Imparfait → risque d'oublier des contraintes. Toujours committer/pousser AVANT.
+Imparfait → risque d'oublier des contraintes. Écrire le point de passage AVANT ;
+**aucun commit ni push sans « go »**, quel que soit le seuil.
 
 **Runs longs :** jamais T>300 si contexte > 40 % · jamais T=10000 dans une session de dév ·
 préférer plusieurs petites sessions à une longue.
@@ -327,4 +328,4 @@ sudo scripts/zeta_turbo_off.sh       # restaurer à la main (équivalent du « b
 > (elle change à chaque session ; ce fichier doit rester stable).
 
 ---
-*CLAUDE.md - racine - source Riemann_Lab_C (sync 4 branches) - hprzeta - Mis à jour le 2026-11-22 — 329 lignes*
+*CLAUDE.md - racine - source Riemann_Lab_C (sync 4 branches) - hprzeta - Mis à jour le 2026-12-08 — 331 lignes*
