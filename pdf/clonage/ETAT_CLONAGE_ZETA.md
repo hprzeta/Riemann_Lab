@@ -41,10 +41,10 @@ Clone fidèle et démarrable du système de PC1 sur SSD externe USB 3, testé, p
 
 | N° | Décision | Statut |
 |---|---|---|
-| D1 | Instructions selon le modèle commun ; dossier `pdf/clone/audit_clone_<AAAAMMJJ>/` | adoptée 21/11 |
+| D1 | Instructions selon le modèle commun ; dossier `pdf/clonage/audit_clone_<AAAAMMJJ>/` | adoptée 21/11 |
 | D2 | Masquer les 3 adresses IP de `zeta_backup_status.py` par des marqueurs `[IP-…]` | 🟢 fait 21/11 (1 adresses distinctes masquées) |
 | D3 | 47 captures (38 Mo) : les retirer du projet après vérification de leur présence sur PC1 (comme pour ZETA FORMATION) | accord 21/11 ; vérification sur PC1 dans le prompt commun de fin de migration |
 | D4 | Scripts `.sh` / `.py` : vérifier que la version du dépôt est identique ou plus récente, puis ne garder ici que le contexte | accord 21/11 ; prompt commun de fin de migration |
 
 ---
-<sub>Mis à jour le 2026-11-21 · 50 lignes</sub>
+<sub>Mis à jour le 2026-12-12 · 50 lignes</sub>

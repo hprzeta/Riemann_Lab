@@ -25,10 +25,10 @@
 |---|---|---|
 | D1 | Remplacer ici `zeta_backup_status.py` par la version masquée de CLONAGE ZETA | 🟢 fait (copie masquée, 0 IP, vérifié) |
 | D2 | Garder le script uniquement dans BACKUP ZETA (son périmètre) et supprimer la copie de CLONAGE ZETA | 🟢 fait (copie CLONAGE supprimée) |
-| D3 | Garder les 3 captures ; copie locale dans `pdf/archive/backup_20261121/captures/` via le prompt commun | 🟢 validé → prompt commun |
+| D3 | Garder les 3 captures ; copie locale dans `pdf/backup/backup_20261121/captures/` via le prompt commun | 🟢 validé → prompt commun |
 
 ## Reste ouvert
 - Règle `.claude/rules/archive.md` → prompt Claude Code commun.
 - CLONAGE D4 (comparer les scripts avec le dépôt) inclut ce script.
 
-<sub>Mis à jour le 2026-11-21 · 34 lignes</sub>
+<sub>Mis à jour le 2026-12-12 · 34 lignes</sub>
