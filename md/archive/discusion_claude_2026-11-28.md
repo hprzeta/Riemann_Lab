@@ -1,8 +1,10 @@
-# Archive de session — 28/11/2026 — ZETA-TELANDROID (PC1)
+# Archive de session — 28/11/2026 — Partie A : ZETA-TELANDROID · Partie B : traducteur vidéo EN→FR (PC1)
 
 > Local uniquement. Archive narrative de toute la session : ce qui a été écrit à l'écran (tableaux, rapports, conclusions) et les instructions de hprzeta, citées mot pour mot. Aucun extrait de code, aucun nom de fichier de média, aucun secret. Aucun commit ni push pendant la session.
 
-Session unique du jour (aucune archive du 28/11 n'existait). Machine : PC1. Turbo Zêta actif à l'ouverture de session, restauré à la clôture.
+Deux sessions le même jour, fusionnées ici : **Partie A** (sections 1 à 10, après-midi, ZETA-TELANDROID) et **Partie B** (sections 11 à 19, soir, application de traduction de vidéo, hors Riemann_Lab). Machine : PC1. Turbo Zêta actif à l'ouverture de session, restauré à la clôture.
+
+# Partie A — ZETA-TELANDROID (après-midi)
 
 ## 1. Ouverture
 
@@ -194,5 +196,125 @@ Deux erreurs de ma part signalées au passage : j'avais écrit que la régénér
 - Secrets visibles des anciens lots (O13) ; point WireGuard (O12) ; décisions du 22/11 (D54, puces A5, ligne D52, seconde sauvegarde des motifs).
 - Aucun commit ni push : tout reste en local (médias, registre, ETAT, scripts, rapports, prompts).
 
+# Partie B — Application « traducteur de vidéo EN→FR » (soir)
+
+> Local uniquement. Ce chantier est hors du dépôt Riemann_Lab : tout vit dans un dossier à part du répertoire personnel. Aucune clé, aucun extrait de code. Aucun commit ni push.
+
+## 11. Demande initiale
+
+> Ton seule objetif  : cree uen appication qui traduit un evide anglais en francais.  Tu utlise fable 5 https://www.youtube.com/watch?v=lkII03srb3U
+
+Vérification de l'environnement : Python 3.12, aucune bibliothèque utile installée, aucune clé d'API dans l'environnement. Création d'un dossier d'application avec son propre environnement virtuel, hors du dépôt. Première version en ligne de commande : récupération des sous-titres anglais d'une vidéo YouTube, traduction par lots de 60 lignes avec le modèle Fable 5, écriture d'un fichier de sous-titres et d'un texte horodaté. Mesuré sans clé : l'extraction de l'identifiant et le format des sous-titres sont corrects, la récupération des sous-titres de la vidéo donne 1 107 segments, le script refuse de démarrer sans clé.
+
+## 12. Interface web
+
+> fais une interface web
+
+Séparation de la logique de traduction de la ligne de commande (copie de sauvegarde de l'ancien script), puis serveur web local avec une page : champ pour l'adresse de la vidéo, barre de progression, résultat et téléchargements. Le serveur n'écoute que sur l'adresse locale (port 5000), pour que la clé ne soit jamais exposée au réseau. Test avec un faux modèle de traduction : page servie, adresse invalide refusée, 1 107 segments « traduits », fichiers produits.
+
+## 13. Test avec la vraie clé : mise en route par hprzeta
+
+> teste dans Chrome avec ma clé
+
+Je n'ai pas la clé et je ne la demande pas dans la conversation : hprzeta lance le serveur lui-même dans son terminal. Échanges (citations) :
+
+> go
+
+Constat : rien n'écoutait sur le port 5000, serveur non lancé.
+
+> je met koi dans terminal
+
+> ou es ma cle
+
+> je me conecte avec quel mail
+
+> je voi acheter des credit!
+
+> c fait sa tourne
+
+Réponses : trois lignes à taper (dossier, clé dans la variable d'environnement, lancement) ; la clé s'obtient sur la console du fournisseur (elle ne s'affiche en entier qu'à sa création) ; l'API est payante et séparée de l'abonnement ; conseil de prendre le montant minimum et de désactiver le rechargement automatique. Coût du test : non mesuré (à lire dans la page d'usage de la console).
+
+## 14. Test dans Chrome : la traduction
+
+| Étape | Résultat (mesuré) |
+|---|---|
+| Page | Affichage correct |
+| Lancement sur la vidéo test | 1 107 segments chargés, traduction par lots de 60 (environ 20 s par lot) |
+| Durée totale | environ 8 à 10 minutes |
+| Fin | « Terminé. » sans mention de segment resté en anglais |
+| Liens | « Télécharger .srt » et « Télécharger .md » présents (non cliqués par Claude) |
+
+Qualité : français fluide et fidèle. Défauts venant des sous-titres automatiques de YouTube, non corrigés : noms propres déformés (par exemple « Aland Connes », « Naimen et Biling », « Entropic ») et une phrase coupée vers 20 min 33 s.
+
+Note de contenu : la vidéo test annonce une preuve de l'hypothèse de Riemann. Cette annonce n'a pas été évaluée ici ; si elle est un jour consignée, elle passe par le registre de statut des affirmations.
+
+## 15. « Je n'ai pas entendu de voix »
+
+> d et str son dans telechargement mais g pas entendu de voix !
+
+Clarification : l'application ne produisait que du texte (sous-titres et texte), pas de son. Trois options proposées (voix du navigateur, MP3 hors ligne, MP3 en ligne) ; hprzeta choisit la voix du navigateur (recommandée : gratuite, sans fichier). Ajout à la page de boutons Écouter, Pause, Arrêter, d'un choix de vitesse, et d'un champ pour recharger un fichier déjà téléchargé (évite de payer une seconde traduction).
+
+> go
+
+> c fait sa reourne
+
+(Premier « go » : serveur pas encore relancé, la page servie était l'ancienne ; second : relancé, confirmé.)
+
+## 16. Test de la voix dans Chrome
+
+| Contrôle | Résultat |
+|---|---|
+| Voix françaises détectées | 1 (voix Google française) |
+| Fichier chargé | 1 107 lignes, regroupées en 450 morceaux de lecture |
+| Lecture | Le navigateur annonce qu'il parle et enchaîne les morceaux |
+| Arrêter | Le navigateur annonce qu'il ne parle plus |
+| Pause | Bouton passé à « Reprendre » mais état annoncé par le navigateur resté inchangé juste après : non confirmé par la machine |
+
+> j'entends la voix
+
+> la pause marche, ajoute le fichier MP3
+
+Vigilances rappelées : lecture continue, non calée sur l'image ; les voix de Chrome peuvent envoyer le texte à Google.
+
+## 17. Fichier MP3 (voix locale)
+
+Vérification préalable : pas d'outil de conversion audio installé, taille réelle du modèle de voix mesurée (63,2 Mo), source officielle des voix Piper. Demande d'accord explicite avant téléchargement, avec nom, source, taille et destination ; réponse de hprzeta : « Oui, télécharge (Recommandé) ». Installés dans l'environnement virtuel : le moteur de synthèse Piper et un encodeur MP3 pur Python ; voix française téléchargée dans le dossier de l'application (tailles identiques à celles annoncées). Nouveau module de synthèse, deux routes serveur et un bouton « Créer le MP3 » (sauvegarde de l'ancienne page).
+
+| Contrôle | Résultat (mesuré) |
+|---|---|
+| Test d'une phrase | 4,9 s d'audio calculées en 0,5 s |
+| Test de 120 lignes réelles | 46 phrases en 19,5 s, fichier audio de 2 Mo, demande vide refusée |
+| Vidéo entière dans Chrome | 450 phrases en environ 4 min 30, fichier de 19 363 840 octets, type audio MPEG |
+
+> j'ai écouté le mp3 c bon
+
+Le MP3 est validé à l'oreille par hprzeta. Non cliqué par Claude : le lien de téléchargement (le serveur renvoie bien le fichier).
+
+## 18. Mémoire du projet
+
+Fichier de mémoire ajouté (emplacement du dossier, composants, lancement, limites connues, pistes) et ligne d'index dans la mémoire du projet.
+
+## 19. Clôture (bye bye)
+
+> mes a jour handof stack etc on va continuer apres et apique le bybye
+
+| Action | Résultat |
+|---|---|
+| Turbo Zêta | RESTAURÉ (vérifié : 4 CPU à leur gouverneur initial (cpu0=powersave), swappiness 10) |
+| Handoff local | Entrée du soir et prochaine action réelle ajoutées en tête du bloc de reprise (sauvegarde du fichier avant modification) |
+| Handoff du wiki, JOURNAL, STACK | Résumé du soir, pavé du journal et ligne d'outils locaux ajoutés ; non commités |
+| Archive de session | Ce document, fusionné avec la Partie A, dans md/archive (selon la décision du 21/11), non commité |
+| Capture brute | Absente : aucun processus de capture parmi les ancêtres ; lancer capture.sh avant claude la prochaine fois. Des exports de la session existent dans le dossier de traitement journalier (convertisseur jsonl, non commités) |
+| Commit, push | Aucun |
+
+### État final de la Partie B
+
+| Élément | Valeur |
+|---|---|
+| Application | Dossier à part hors dépôt : traduction, lecture à voix haute, MP3 ; testée de bout en bout, validée par hprzeta |
+| Sauvegardes | Ancienne version du script et de la page, copies datées du 28/11 |
+| Non établi | Coût en crédits du test ; confirmation machine de la pause |
+| Pistes | Correction automatique des noms propres ; voix calée sur les horodatages |
+
 ---
-<sub>Mis à jour le 2026-11-28 · 198 lignes</sub>
+<sub>Mis à jour le 2026-11-28 · 320 lignes</sub>
