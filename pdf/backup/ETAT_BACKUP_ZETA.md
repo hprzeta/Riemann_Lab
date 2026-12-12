@@ -37,6 +37,5 @@
 - Refaire le jeu 6 après tout changement important de `secrets_local` ou du dossier d'inventaire privé.
 - Cron 02:30 `--auto` : n'inclut pas le jeu 6 (voulu, phrase de passe manuelle).
 - Sync 2 PC3 → Proton (cron 02:00) : état à vérifier depuis septembre.
-- Ancien état `claude/ETAT_BACKUP_ZETA_20261121.md` : à supprimer après accord de hprzeta.
 
-<sub>Mis à jour le 2026-12-12 · 42 lignes</sub>
+<sub>Mis à jour le 2026-12-12 · 41 lignes</sub>
