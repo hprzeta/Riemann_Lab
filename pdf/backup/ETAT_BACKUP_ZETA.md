@@ -1,34 +1,42 @@
-# ETAT BACKUP ZETA — 2026-11-21
+# ETAT BACKUP ZETA — 2026-12-06
 
 ## État en bref
-- **Dernière action :** 21/11/2026 : instructions au modèle commun ; `zeta_backup_status.py` (version masquée) gardé ici seulement ; 3 captures copiées en local.
-- **Chiffres clés :** Script du dépôt `scripts/zeta_backup_status.py` : 280 lignes, 0 IP en clair. Dernière sauvegarde PC1→PC3 réussie : à confirmer.
-- **Point bloquant :** Pas de sauvegarde PC3 tant que le tunnel distant est mort (voir Handoff) ; copie locale ou USB après chaque run long.
-- **Prochaine action :** tester la restauration (cible 3-2-1), puis réparer le tunnel à la maison (Handoff du 21/11/2026), rien ne se lance sans OK de hprzeta.
+- **Dernière action :** 06/12/2026 : jeu 6 de `zeta-backup-horsgit` réparé (commit `13a352a` poussé), archive chiffrée envoyée sur Proton, restauration testée ; passation `HANDOFF_BACKUP_20261206.md` rangée ici.
+- **Chiffres clés :** archive Proton 193 385 151 octets (1 seule) ; restauration : 63 fichiers restaurés, 63 identiques (`sha256`), 0 différent.
+- **Point bloquant :** aucun sur le jeu 6. Le point sensible n°9 du document privé du cluster dit encore « SECRET_LOCAL non sauvegardé ».
+- **Prochaine action :** corriger le n°9 ; trancher D13 (commit ou non de `pdf/backup/backup_20261206/`) ; tester la rotation avec une 2e archive.
 
 ## Fait
 | # | Action | Résultat |
 |---|---|---|
-| 1 | Instructions sur le modèle commun (§1–7) + §8 spécifique | 🟢 5018 car., 8 sections, vérifié serveur |
-| 2 | Sauvegarde des anciennes instructions (227 car.) | 🟢 `claude/INSTRUCTIONS_BACKUP_ZETA_avant_20261121.md` (14 lignes) |
-| 3 | §8 : restauration testée = opérationnelle, cible 3-2-1, STOP avant écrasement/suppression, --dry-run, 3 skills | 🟢 |
-| 4 | Inventaire | 1 doc, 3 fichiers, 1 conversation |
+| 1 | Cause trouvée : `git ls-files` sans `-z` écrit l'accent en octal, `tar` ne trouve pas le fichier | 🟢 prouvée (`od -c`, test `git ls-files`) |
+| 2 | Correctifs C1 (`-z`), C2 (pré-contrôle), C3 (bilan honnête) ; revue de sécurité | 🟢 commit `13a352a` poussé, sans `--force` |
+| 3 | Archive `secrets_20261206.tar.gz.gpg` sur Proton | 🟢 vue par `rclone lsl` : 193 385 151 octets, 19:31 |
+| 4 | Test de restauration (dossier temporaire supprimé ensuite) | 🟢 d'après le handoff : 63/63 identiques ; sortie brute non vue par moi |
+| 5 | Passation rangée dans le projet | 🟢 `claude/HANDOFF_BACKUP_20261206.md` |
 
-## Inventaire
-| Élément | Date | Constat |
+## 3-2-1 pour les secrets
+| Copie | Support | Statut |
 |---|---|---|
-| zeta_backup_status.py (10 384 car.) | 2026-09-14 | 1 IP en clair ; même script que CLONAGE ZETA, où il est déjà masqué (+1 ligne de note) |
-| 3 captures d’écran du 2026-09-14 (21:32, 21:34, 21:34) | 2026-09-14 | Sources du diagnostic backup |
+| 1 | PC1 local | 🟢 |
+| 2 | Hors site (Proton Drive, chiffré) | 🟢 restauration testée |
+| 3 | Deuxième support local | 🟡 non établi (le rsync PC1→PC3 couvre logs, wiki, pdf, calculs : secrets non confirmés) |
 
-## Décisions proposées
-| # | Proposition | Statut |
+## Décisions
+| # | Décision | Statut |
 |---|---|---|
-| D1 | Remplacer ici `zeta_backup_status.py` par la version masquée de CLONAGE ZETA | 🟢 fait (copie masquée, 0 IP, vérifié) |
-| D2 | Garder le script uniquement dans BACKUP ZETA (son périmètre) et supprimer la copie de CLONAGE ZETA | 🟢 fait (copie CLONAGE supprimée) |
-| D3 | Garder les 3 captures ; copie locale dans `pdf/backup/backup_20261121/captures/` via le prompt commun | 🟢 validé → prompt commun |
+| D10 | Jamais `--ignore-failed-read` pour l'archive des secrets | 🟢 respectée |
+| D11 | Correctifs C1, C2, C3 | 🟢 appliqués (`13a352a`) |
+| D12 | Rapports dans `pdf/backup/backup_<date>/` depuis le 12/12 (réorganisation, commit 477ef2b) ; auparavant `pdf/archive/backup_<date>/`, sans dossier `pdf/backup/` | 🟢 décidé par hprzeta |
+| D13 | `pdf/backup/backup_20261206/` : commit ou non ? Le handoff attend un « go commit », mais la règle dit que `pdf/archive/` n'est pas commité | 🟡 à trancher |
 
 ## Reste ouvert
-- Règle `.claude/rules/archive.md` → prompt Claude Code commun.
-- CLONAGE D4 (comparer les scripts avec le dépôt) inclut ce script.
+- Corriger le point n°9 du document privé du cluster (PDF et animation).
+- Passphrase gardée hors PC1 (jamais stockée) : à confirmer par hprzeta.
+- Rotation (garder les 2 plus récentes) jamais exercée : une seule archive.
+- Refaire le jeu 6 après tout changement important de `secrets_local` ou du dossier d'inventaire privé.
+- Cron 02:30 `--auto` : n'inclut pas le jeu 6 (voulu, phrase de passe manuelle).
+- Sync 2 PC3 → Proton (cron 02:00) : état à vérifier depuis septembre.
+- Ancien état `claude/ETAT_BACKUP_ZETA_20261121.md` : à supprimer après accord de hprzeta.
 
-<sub>Mis à jour le 2026-12-12 · 34 lignes</sub>
+<sub>Mis à jour le 2026-12-06 · 42 lignes</sub>
