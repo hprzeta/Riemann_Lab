@@ -99,3 +99,7 @@ pdf/site/maj_site_20261111/captures/depot_avant_*.jpg
 pdf/secur/ETAT_SECURITE_ZETA.md
 # Methode de sauvegarde chiffree des secrets : local uniquement (retire du suivi le 12/12/2026)
 pdf/secur/Sauvegarde_secrets_chiffres_methode.pdf
+
+# Nouveaux noms des dossiers par projet claude.ai (12/12/2026), anciens chemins conserves ci-dessus
+pdf/securite/ETAT_SECURITE_ZETA.md
+pdf/securite/Sauvegarde_secrets_chiffres_methode.pdf

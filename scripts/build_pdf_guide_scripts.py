@@ -5,8 +5,8 @@ build_pdf_guide_scripts.py — Génère le PDF du guide « Mode d'emploi des scr
 à partir de son .md, avec ReportLab (même aspect que l'édition du 19/09/2026).
 
 Usage :
-    python scripts/build_pdf_guide_scripts.py md/script/Guide_Scripts_Cluster_Zeta.md \
-           pdf/script/Guide_Scripts_Cluster_Zeta_AAAAMMJJ.pdf
+    python scripts/build_pdf_guide_scripts.py md/monito/Guide_Scripts_Cluster_Zeta.md \
+           pdf/monito/Guide_Scripts_Cluster_Zeta_AAAAMMJJ.pdf
 
 Sécurité : refuse d'écraser un PDF existant (l'ancien PDF reste intact).
 Le guide est PRIVÉ (il contient des IP) : ne jamais le copier dans docs/ ni dans le wiki.

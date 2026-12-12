@@ -11,7 +11,7 @@ Aucune valeur réelle (IP, domaine) n'est écrite dans ce fichier : les remplace
 par POSITION (colonne d'adresses du tableau des machines) et par motif, jamais par valeur.
 
 Usage :
-    python scripts/build_pdf_guide_scripts_public.py md/script/Guide_Scripts_Cluster_Zeta.md \
+    python scripts/build_pdf_guide_scripts_public.py md/monito/Guide_Scripts_Cluster_Zeta.md \
            <dossier_versionné>/Guide_Scripts_Cluster_Zeta_AAAAMMJJ_public.pdf
 
 Méthode reprise de scripts/zeta_diag_publier.sh : masquage par regex, puis contrôle résiduel

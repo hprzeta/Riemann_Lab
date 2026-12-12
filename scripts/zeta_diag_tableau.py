@@ -47,7 +47,7 @@ SOURCES = [                                        # (racine, libellé ; None = 
     (HOME / ".claude" / "projects" / "-home-riemann-projet-zeta" / "memory", "Mémoire Claude"),
     (PROJ / "src" / "ia" / "prompts", None),                           # HR_ZETA, RESAU_ZETA, SITE_ZETA...
     (PROJ / "scripts", "Scripts"),                                     # wg_auto.sh, etc.
-    (PROJ / "pdf", "Rapports"),                                        # pdf/secur, pdf/site
+    (PROJ / "pdf", "Rapports"),                                        # pdf/securite, pdf/site
     (PROJ / ".claude", "Skills et règles"),                            # skills riemann-*
     (PROJ / "docs", "Docs publiés"),                                   # inclut docs/archive (discussions)
     (PROJ / "md", "Guides locaux"),                                    # inclut md/archive
