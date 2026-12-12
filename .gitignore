@@ -91,3 +91,7 @@ pdf/optimisation/*.out
 sources_ia/
 
 src/ia/prompts/
+# Etat de securite du cluster : local uniquement (retire du suivi le 12/12/2026), jamais versionne
+pdf/secur/ETAT_SECURITE_ZETA.md
+# Methode de sauvegarde chiffree des secrets : local uniquement (retire du suivi le 12/12/2026)
+pdf/secur/Sauvegarde_secrets_chiffres_methode.pdf
