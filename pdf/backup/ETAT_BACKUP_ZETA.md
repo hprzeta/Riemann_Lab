@@ -4,7 +4,7 @@
 - **Dernière action :** 06/12/2026 : jeu 6 de `zeta-backup-horsgit` réparé (commit `13a352a` poussé), archive chiffrée envoyée sur Proton, restauration testée ; passation `HANDOFF_BACKUP_20261206.md` rangée ici.
 - **Chiffres clés :** archive Proton 193 385 151 octets (1 seule) ; restauration : 63 fichiers restaurés, 63 identiques (`sha256`), 0 différent.
 - **Point bloquant :** aucun sur le jeu 6. Le point sensible n°9 du document privé du cluster dit encore « SECRET_LOCAL non sauvegardé ».
-- **Prochaine action :** corriger le n°9 ; trancher D13 (commit ou non de `pdf/backup/backup_20261206/`) ; tester la rotation avec une 2e archive.
+- **Prochaine action :** corriger le n°9 ; tester la rotation avec une 2e archive.
 
 ## Fait
 | # | Action | Résultat |
@@ -28,7 +28,7 @@
 | D10 | Jamais `--ignore-failed-read` pour l'archive des secrets | 🟢 respectée |
 | D11 | Correctifs C1, C2, C3 | 🟢 appliqués (`13a352a`) |
 | D12 | Rapports dans `pdf/backup/backup_<date>/` depuis le 12/12 (réorganisation, commit 477ef2b) ; auparavant `pdf/archive/backup_<date>/`, sans dossier `pdf/backup/` | 🟢 décidé par hprzeta |
-| D13 | `pdf/backup/backup_20261206/` : commit ou non ? Le handoff attend un « go commit », mais la règle dit que `pdf/archive/` n'est pas commité | 🟡 à trancher |
+| D13 | `pdf/backup/backup_20261206/` : commit ou non ? Le handoff attend un « go commit », mais la règle dit que `pdf/archive/` n'est pas commité | 🟢 clos le 12/12 par hprzeta : les 5 captures restent suivies sur Riemann_Lab_IA (commit 477ef2b) |
 
 ## Reste ouvert
 - Corriger le point n°9 du document privé du cluster (PDF et animation).
@@ -39,4 +39,4 @@
 - Sync 2 PC3 → Proton (cron 02:00) : état à vérifier depuis septembre.
 - Ancien état `claude/ETAT_BACKUP_ZETA_20261121.md` : à supprimer après accord de hprzeta.
 
-<sub>Mis à jour le 2026-12-06 · 42 lignes</sub>
+<sub>Mis à jour le 2026-12-12 · 42 lignes</sub>
