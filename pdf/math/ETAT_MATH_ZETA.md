@@ -1,10 +1,10 @@
 # ETAT MATH ZETA — 2026-11-21
 
 ## État en bref
-- **Dernière action :** 21/11/2026 : instructions au modèle commun ; 8 captures de cours copiées en local (`pdf/cours/cours_math_20261121/captures/`, WebP 1456 px).
+- **Dernière action :** 21/11/2026 : instructions au modèle commun ; 8 captures de cours copiées en local (`pdf/math/cours_math_20261121/captures/`, WebP 1456 px).
 - **Chiffres clés :** Production **V17** ; dernier run mesuré (07/11/2026, distribué PC1+PC2) : T=10⁶, 1 747 146 zéros (attendus 1 747 144), Turing COMPLET.
 - **Point bloquant :** Aucun point bloquant propre au projet ; les captures 7 et 8 ont la même taille mais un contenu différent.
-- **Prochaine action :** règle `.claude/rules/cours.md` créée ; prochaine session de cours : à confirmer avec hprzeta.
+- **Prochaine action :** prochaine session de cours : à confirmer avec hprzeta.
 
 ## Fait
 | # | Action | Résultat |
@@ -14,6 +14,7 @@
 | 3 | §8 reprend toute la pédagogie d'origine | 🟢 niveaux gradués, démonstrations, limites/contre-exemples, SVG, « PDF » = version VAULT |
 | 4 | Inventaire | 0 doc texte (hors sauvegarde), 9 fichiers, 2 conversations |
 | 5 | Valeurs sensibles (IP, MAC, DDNS, clés, e-mails) | 🟢 aucune |
+| 6 | Règle `.claude/rules/cours.md` (commune MATH + HR) | 🟢 fait : existe depuis le 21/11 (commit `7c6bc09`), sur la branche `Riemann_Lab_IA` seulement (absente de `main`, `Riemann_Lab_C` et `Riemann_Lab_Test`) ; vérifié sur GitHub le 12/12/2026 |
 
 ## Inventaire des fichiers
 | Fichier | Type | Date | Constat |
@@ -25,9 +26,9 @@
 | # | Proposition | Statut |
 |---|---|---|
 | D1 | Supprimer `Formation_Zeta_HR_Riemann_Lab 1.pdf` (doublon du .md de FORMATION, §5 « aucun PDF ») | 🟢 fait (supprimé dans l’UI, vérifié API) |
-| D2 | Garder les 8 captures dans le projet ; copie locale dans `pdf/cours/cours_math_20261121/captures/` via prompt commun | 🟢 validé → prompt commun |
+| D2 | Garder les 8 captures dans le projet ; copie locale dans `pdf/math/cours_math_20261121/captures/` via prompt commun | 🟢 validé → prompt commun |
 
 ## Reste ouvert
-- Règle `.claude/rules/cours.md` (commune MATH + HR) → prompt Claude Code commun.
+- Rien.
 
-<sub>Mis à jour le 2026-11-21 · 33 lignes</sub>
+<sub>Mis à jour le 2026-12-12 · 34 lignes</sub>
