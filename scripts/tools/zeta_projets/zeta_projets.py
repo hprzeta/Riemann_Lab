@@ -52,9 +52,11 @@ def tableau():
 
 
 def consommation():
-    noms = {p["dossier"]: p["nom"] for p in configuration()["projets"]}
+    projets = configuration()["projets"]
+    noms = {p["dossier"]: p["nom"] for p in projets}
+    formes = {f.upper(): p["nom"] for p in projets for f in [p["nom"], p["dossier"], *p.get("alias", [])]}
     slug = re.sub(r"[^A-Za-z0-9]", "-", str(RACINE))          # nom que Claude Code donne au dossier
-    return jetons.resumer(JOURNAUX, date.today(), slug, noms)
+    return jetons.resumer(JOURNAUX, date.today(), slug, noms, RACINE, formes)
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -17,7 +17,9 @@ def ligne(ident, jour="2026-12-13", modele="modele-a", entree=1, sortie=2, ecr=3
             "cache_creation_input_tokens": ecr, "cache_read_input_tokens": lec}}})
 
 
-class Jetons(unittest.TestCase):
+class Base(unittest.TestCase):
+    """Dossier de journaux temporaire."""
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.base = Path(self.tmp.name)
@@ -28,6 +30,7 @@ class Jetons(unittest.TestCase):
         chemin.parent.mkdir(parents=True, exist_ok=True)
         chemin.write_text("\n".join(lignes) + "\n", encoding="utf-8")
 
+class Jetons(Base):
     def resume(self):
         return jetons.resumer(self.base, JOUR, slug="-r-zeta", noms={"telandroid": "TELANDROID"})
 
@@ -56,6 +59,72 @@ class Jetons(unittest.TestCase):
         r = self.resume()
         self.assertNotIn("SECRET-DE-CONVERSATION", json.dumps(r))
         self.assertEqual([m["modele"] for m in r["modeles"]], ["modele-a"])
+
+
+def ecrit(ident, chemin, outil="Write", bloc=None, avec_usage=True):
+    """Ligne de journal contenant un appel d'outil ; « ident » peut se répéter sur plusieurs lignes."""
+    objet = json.loads(ligne(ident))
+    objet["message"]["content"] = [{"type": "tool_use", "id": bloc or f"t-{chemin}", "name": outil,
+                                    "input": {"file_path": chemin, "content": "SECRET-DE-CONVERSATION"}}]
+    if not avec_usage:
+        del objet["message"]["usage"]
+    return json.dumps(objet)
+
+
+class Rattachement(Base):
+    FORMES = {"SITE": "SITE", "TOOLS": "TOOLS", "BACKUP": "BACKUP", "MONITO": "MONITO & UPDATE"}
+    DOSSIERS = {"site": "SITE", "tools": "TOOLS", "backup": "BACKUP", "telandroid": "TELANDROID"}
+
+    def projet(self, *lignes, dossier="-r-zeta"):
+        self.ecrire(f"{dossier}/s.jsonl", *lignes)
+        r = jetons.resumer(self.base, JOUR, "-r-zeta", self.DOSSIERS, racine="/r/zeta", formes=self.FORMES)
+        return r["sessions"][0]["projet"]
+
+    def test_regle1_handoff_gagne_sur_le_nombre(self):
+        self.assertEqual(self.projet(ecrit("a", "/r/zeta/pdf/site/x.md"), ecrit("b", "/r/zeta/pdf/site/y.md"),
+                                     ecrit("c", "/ailleurs/HANDOFF_TOOLS_20261213.md")), "TOOLS")
+
+    def test_regle1_alias_et_deux_handoffs(self):
+        self.assertEqual(self.projet(ecrit("a", "/x/HANDOFF_MONITO_20261213.md")), "MONITO & UPDATE")
+        self.assertEqual(self.projet(ecrit("a", "/x/HANDOFF_SITE_1.md"), ecrit("b", "/x/HANDOFF_TOOLS_1.md"),
+                                     ecrit("c", "/r/zeta/md/backup/n.md")), "BACKUP")
+
+    def test_regle2_dossier_le_plus_ecrit(self):
+        self.assertEqual(self.projet(ecrit("a", "/r/zeta/md/backup/1.md", "Edit"),
+                                     ecrit("b", "/r/zeta/pdf/backup/2.md"),
+                                     ecrit("c", "/r/zeta/pdf/site/3.md")), "BACKUP")
+
+    def test_regle3_dossier_de_lancement(self):
+        self.assertEqual(self.projet(ligne("a"), dossier="-r-zeta-pdf-telandroid"), "TELANDROID")
+
+    def test_regle4_egalite_ou_rien(self):
+        self.assertEqual(self.projet(ecrit("a", "/r/zeta/pdf/site/1.md"), ecrit("b", "/r/zeta/pdf/tools/2.md")),
+                         "non attribué")
+
+    def test_identifiant_sur_plusieurs_lignes(self):
+        self.assertEqual(self.projet(ligne("a"), ecrit("a", "/r/zeta/pdf/site/1.md", avec_usage=False),
+                                     ecrit("a", "/r/zeta/pdf/tools/2.md"), ecrit("a", "/r/zeta/pdf/tools/3.md")),
+                         "TOOLS")
+
+    def test_sous_agent(self):
+        self.ecrire("-r-zeta/s/subagents/a.jsonl", ecrit("z", "/r/zeta/pdf/backup/1.md"))
+        self.assertEqual(self.projet(ligne("a")), "BACKUP")
+
+    def test_rapport_de_session_ignore(self):
+        self.assertEqual(self.projet(ecrit("a", "/r/zeta/pdf/site/maj/RAPPORT_SESSION_20261213_1200.md")),
+                         "non attribué")
+
+    def test_aucun_chemin_dans_la_reponse(self):
+        self.ecrire("-r-zeta/s.jsonl", ecrit("a", "/r/zeta/pdf/site/CHEMIN-PRIVE.md"))
+        r = jetons.resumer(self.base, JOUR, "-r-zeta", self.DOSSIERS, racine="/r/zeta", formes=self.FORMES)
+        for interdit in ("CHEMIN-PRIVE", "/r/zeta", "SECRET-DE-CONVERSATION"):
+            self.assertNotIn(interdit, json.dumps(r))
+
+    def test_totaux_par_projet_non_attribue_en_dernier(self):
+        self.ecrire("-r-zeta/s1.jsonl", ligne("m1", lec=1000))
+        self.ecrire("-r-zeta/s2.jsonl", ecrit("m2", "/r/zeta/pdf/site/1.md"))
+        r = jetons.resumer(self.base, JOUR, "-r-zeta", self.DOSSIERS, racine="/r/zeta", formes=self.FORMES)
+        self.assertEqual([(p["projet"], p["total"]) for p in r["projets"]], [("SITE", 10), ("non attribué", 1006)])
 
 
 if __name__ == "__main__":

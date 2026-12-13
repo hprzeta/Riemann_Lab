@@ -7,9 +7,16 @@ button{font:inherit;padding:6px 14px;border:1px solid var(--bd);border-radius:8p
 table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--bd);margin-bottom:12px}
 th,td{border-bottom:1px solid var(--bd);padding:6px 9px;text-align:left;vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 tr.p{cursor:pointer}td.detail{overflow-wrap:anywhere;font-size:13.5px}code{background:var(--bg);padding:2px 6px;border-radius:4px}
-.chaine{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.wrap{overflow-x:auto}
+.haut{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+#pave{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:10px 24px 0 auto;font-size:13px}
+#pave h2{font-size:14px;margin:0 0 4px}#pave table{margin:0;border:0}#pave th,#pave td{padding:2px 8px}
+@media(max-width:899px){.haut{display:block}#pave{margin:4px 24px}}
+summary{cursor:pointer;margin:6px 0}.chaine{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.wrap{overflow-x:auto}
 </style></head><body>
+<div class="haut">
 <header><h1>Projets ZETA</h1><div class="sub">Lecture seule · valeurs sensibles masquées · aucune commande exécutée</div></header>
+<aside id="pave"><h2>Jetons 7 j par projet</h2><div id="pave-corps">Lecture des journaux…</div></aside>
+</div>
 <section><div class="tiles" id="compteurs"></div><div id="erreur" class="sub"></div></section>
 <section class="wrap"><table id="projets"></table></section>
 <section><h2>Liens entre projets</h2><div id="liens"></div></section>
@@ -52,21 +59,33 @@ function rendre(d){
     if(ch.soutien.length){ligne.append(el('span','en soutien :','sub'));ch.soutien.forEach(n=>ligne.append(pastille(couleur[n],n)));}
     l.append(ligne);});
 }
-function tableauJetons(titre,colonne,lignes,cles){
+// Grands nombres abrégés (174,6 M, 46 k), valeur exacte au survol.
+const fr=(n,d)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d});
+const court=n=>n>=999500?fr(n/1e6,1)+' M':n>=1000?fr(n/1e3,0)+' k':String(n);
+function nombre(n){const td=el('td',court(n||0),'num');td.title=fr(n||0,0);return td;}
+function pave(projets){
+  const t=el('table'),h=el('tr');h.append(el('th','Projet'),el('th','Sortie','num'),el('th','Total','num'));t.append(h);
+  projets.forEach(p=>{const tr=el('tr');tr.append(el('td',p.projet),nombre(p.sortie),nombre(p.total));t.append(tr);});
+  $('pave-corps').replaceChildren(t);
+}
+function tableauJetons(titre,lignes,cles){
   const t=el('table'),h=el('tr');h.append(el('th',titre));['Entrée','Sortie','Écriture cache','Lecture cache'].forEach(x=>h.append(el('th',x,'num')));t.append(h);
-  lignes.forEach(x=>{const tr=el('tr');tr.append(el('td',cles(x)));['entree','sortie','ecriture','lecture'].forEach(k=>tr.append(el('td',(x[k]||0).toLocaleString('fr-FR'),'num')));t.append(tr);});
+  lignes.forEach(x=>{const tr=el('tr');tr.append(el('td',cles(x)));['entree','sortie','ecriture','lecture'].forEach(k=>tr.append(nombre(x[k])));t.append(tr);});
   return t;
 }
 function rendreJetons(d){
+  pave(d.projets);
+  const liste=el('details');liste.append(el('summary','Sessions ('+d.sessions.length+')'),
+    tableauJetons('Session · projet · dernier jour',d.sessions,x=>x.session.slice(0,8)+' · '+x.projet+' · '+x.dernier));
   $('jetons').replaceChildren(
-    tableauJetons('Jour','jour',[...d.jours,{jour:'Total',...d.total}],x=>x.jour),
-    tableauJetons('Modèle','modele',d.modeles,x=>x.modele),
-    tableauJetons('Session · projet · dernier jour','session',d.sessions,x=>x.session.slice(0,8)+' · '+x.projet+' · '+x.dernier));
+    tableauJetons('Jour',[...d.jours,{jour:'Total',...d.total}],x=>x.jour),
+    tableauJetons('Modèle',d.modeles,x=>x.modele),
+    liste);
 }
 const lire=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
 function charger(){
   lire('/api/etat').then(rendre).catch(()=>$('erreur').textContent='Erreur de lecture des états');
-  lire('/api/jetons').then(rendreJetons).catch(()=>$('jetons').textContent='Erreur de lecture des journaux');
+  lire('/api/jetons').then(rendreJetons).catch(()=>{$('jetons').textContent='Erreur de lecture des journaux';$('pave-corps').textContent='Erreur de lecture';});
 }
 charger();
 </script></body></html>
