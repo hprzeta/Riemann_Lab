@@ -91,11 +91,12 @@ def _ajouter(cumul, valeurs):
         cumul[nom] = cumul.get(nom, 0) + v
 
 
-def resumer(base, aujourdhui, slug, noms, racine=None, formes=None):
+def resumer(base, aujourdhui, slug, noms, racine=None, formes=None, choix=None):
     """Totaux des 7 derniers jours : par jour, par modèle, par session, par projet.
 
     base : dossier des journaux ; slug : nom du dossier de journaux de la racine du dépôt ;
     noms : {dossier sous pdf/ ou md/ : nom du projet} ; racine, formes : voir projet_de_session.
+    choix : {identifiant de session: projet} validé à la main ; passe avant la règle.
     """
     base = Path(base)
     uniques = {}                                              # identifiant -> première apparition
@@ -114,6 +115,8 @@ def resumer(base, aujourdhui, slug, noms, racine=None, formes=None):
         for ident, quand, modele, valeurs in messages:
             if ident not in uniques or quand < uniques[ident][0]:
                 uniques[ident] = (quand, modele, valeurs, dossier, session)
+    choix = choix if isinstance(choix, dict) else {}          # réglage local mal formé : ignoré
+    connus = set(noms.values())
     jours = {(aujourdhui - timedelta(days=i)).isoformat(): {n: 0 for n, _ in CHAMPS} for i in range(NB_JOURS)}
     total, modeles, sessions = {n: 0 for n, _ in CHAMPS}, {}, {}
     for quand, modele, valeurs, _, session in uniques.values():
@@ -127,8 +130,10 @@ def resumer(base, aujourdhui, slug, noms, racine=None, formes=None):
         _ajouter(total, valeurs)
         _ajouter(modeles.setdefault(modele, {}), valeurs)
         if session not in sessions:
-            projet = projet_de_session(ecrits[session].values(), lancements[session], racine, slug,
-                                       noms, formes or {})
+            projet = choix.get(session)                       # le choix manuel d'abord
+            if not isinstance(projet, str) or projet not in connus:   # projet inconnu : règle automatique
+                projet = projet_de_session(ecrits[session].values(), lancements[session], racine, slug,
+                                           noms, formes or {})
             sessions[session] = {"session": session, "projet": projet, "dernier": jour}
         s = sessions[session]
         s["dernier"] = max(s["dernier"], jour)

@@ -127,5 +127,21 @@ class Rattachement(Base):
         self.assertEqual([(p["projet"], p["total"]) for p in r["projets"]], [("SITE", 10), ("non attribué", 1006)])
 
 
+class ChoixManuel(Base):
+    DOSSIERS = {"site": "SITE", "tools": "TOOLS"}
+
+    def projets(self, choix):
+        self.ecrire("-r-zeta/s.jsonl", ecrit("a", "/r/zeta/pdf/site/1.md"))
+        r = jetons.resumer(self.base, JOUR, "-r-zeta", self.DOSSIERS, racine="/r/zeta", choix=choix)
+        return r["sessions"][0]["projet"]
+
+    def test_le_choix_passe_avant_la_regle(self):
+        self.assertEqual(self.projets({"s": "TOOLS"}), "TOOLS")
+
+    def test_nom_inconnu_ignore(self):
+        for choix in ({"s": "INCONNU"}, {"s": ["TOOLS"]}, {"autre": "TOOLS"}, ["s"], None):
+            self.assertEqual(self.projets(choix), "SITE", choix)
+
+
 if __name__ == "__main__":
     unittest.main()
