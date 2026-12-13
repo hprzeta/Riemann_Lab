@@ -1,0 +1,26 @@
+{
+  "projets": [
+    {"nom": "HR", "dossier": "hr"},
+    {"nom": "MATH", "dossier": "math"},
+    {"nom": "DEBUG", "dossier": "debug"},
+    {"nom": "OPTIMISATION", "dossier": "optimisation"},
+    {"nom": "BACKUP", "dossier": "backup"},
+    {"nom": "SECURITE", "dossier": "securite"},
+    {"nom": "RESEAU", "dossier": "reseau"},
+    {"nom": "MONITO & UPDATE", "dossier": "monito", "alias": ["MONITO"]},
+    {"nom": "CLONAGE", "dossier": "clonage"},
+    {"nom": "MATOS", "dossier": "matos"},
+    {"nom": "TELANDROID", "dossier": "telandroid"},
+    {"nom": "SKILLS", "dossier": "skills"},
+    {"nom": "VAULT", "dossier": "vault"},
+    {"nom": "IA", "dossier": "ia"},
+    {"nom": "FORMATION", "dossier": "formation"},
+    {"nom": "SITE", "dossier": "site"},
+    {"nom": "TOOLS", "dossier": "tools"}
+  ],
+  "chaines": [
+    {"etapes": [["HR", "MATH"], ["OPTIMISATION"], ["DEBUG"], ["SITE"]], "soutien": []},
+    {"etapes": [["MATOS"], ["RESEAU"], ["SECURITE"], ["BACKUP"]], "soutien": ["MONITO & UPDATE", "CLONAGE"]},
+    {"etapes": [["TELANDROID"], ["SKILLS", "VAULT"], ["IA"]], "soutien": []}
+  ]
+}

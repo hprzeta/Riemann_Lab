@@ -1,0 +1,72 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projets ZETA</title><style>__CSS__
+header,section{padding:10px 24px}h1{margin:0;font-size:22px}h2{font-size:17px;margin:8px 0}.sub{color:var(--n);font-size:13px}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.tile{background:var(--card);border:1px solid var(--bd);border-left:8px solid var(--n);border-radius:10px;padding:8px 18px;min-width:120px}
+.tile b{font-size:28px;display:block}.tile.r{border-left-color:var(--r)}.tile.j{border-left-color:var(--j)}.tile.v{border-left-color:var(--v)}
+button{font:inherit;padding:6px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--bd);margin-bottom:12px}
+th,td{border-bottom:1px solid var(--bd);padding:6px 9px;text-align:left;vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.p{cursor:pointer}td.detail{overflow-wrap:anywhere;font-size:13.5px}code{background:var(--bg);padding:2px 6px;border-radius:4px}
+.chaine{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.wrap{overflow-x:auto}
+</style></head><body>
+<header><h1>Projets ZETA</h1><div class="sub">Lecture seule · valeurs sensibles masquées · aucune commande exécutée</div></header>
+<section><div class="tiles" id="compteurs"></div><div id="erreur" class="sub"></div></section>
+<section class="wrap"><table id="projets"></table></section>
+<section><h2>Liens entre projets</h2><div id="liens"></div></section>
+<section class="wrap"><h2>Jetons Claude Code, 7 derniers jours</h2><div id="jetons">Lecture des journaux…</div></section>
+<script>
+// Tout le texte passe par textContent : rien du contenu des fichiers n'est interprété comme HTML.
+const NOMS={r:'Rouge',j:'Jaune',v:'Vert',n:'Blanc'}, $=id=>document.getElementById(id);
+function el(balise,texte,classe){const e=document.createElement(balise);if(texte!==undefined&&texte!==null)e.textContent=texte;if(classe)e.className=classe;return e;}
+const pastille=(c,t)=>el('span',t||NOMS[c],'pill '+c);
+let ouvert=null;                                   // projet déplié
+function bouton(texte,action){const b=el('button',texte);b.onclick=action;return b;}
+function detail(p){
+  const td=el('td',undefined,'detail');td.colSpan=4;
+  td.append(el('div','Source : '+(p.source||p.motif),'sub'));
+  if(p.source&&p.motif)td.append(el('div',p.motif,'sub'));
+  if(p.raison)td.append(el('div','Priorité forcée : '+p.raison));
+  const ul=el('ul');p.points.forEach(x=>ul.append(el('li',x)));td.append(ul);
+  p.commandes.forEach(c=>{const d=el('div',c.libelle+' : ');d.append(el('code',c.commande),' ',
+    bouton('Copier',ev=>navigator.clipboard.writeText(c.commande).then(()=>ev.target.textContent='Copié')));td.append(d);});
+  if(p.cites.length)td.append(el('div','Cite : '+p.cites.join(', '),'sub'));
+  const tr=el('tr');tr.append(td);return tr;
+}
+function rendre(d){
+  const c=$('compteurs');c.replaceChildren();
+  for(const k of 'rjvn'){const t=el('div',undefined,'tile '+k);t.append(el('b',d.projets.filter(p=>p.couleur===k).length),el('span',NOMS[k]));c.append(t);}
+  c.append(bouton('Actualiser',charger));
+  $('erreur').textContent=d.erreur;
+  const t=$('projets');t.replaceChildren();
+  const h=el('tr');['Projet','Couleur',"Date de l'état",'Points ouverts'].forEach(x=>h.append(el('th',x)));t.append(h);
+  d.projets.forEach(p=>{
+    const tr=el('tr',undefined,'p'), col=el('td');col.append(pastille(p.couleur));
+    tr.append(el('td',p.nom),col,el('td',p.date||'—'),el('td',p.motif||String(p.points.length)));
+    tr.onclick=()=>{ouvert=ouvert===p.nom?null:p.nom;rendre(d);};
+    t.append(tr);if(ouvert===p.nom)t.append(detail(p));
+  });
+  const couleur=Object.fromEntries(d.projets.map(p=>[p.nom,p.couleur]));
+  const l=$('liens');l.replaceChildren();
+  d.chaines.forEach(ch=>{const ligne=el('div',undefined,'chaine');
+    ch.etapes.forEach((e,i)=>{if(i)ligne.append('→');e.forEach(n=>ligne.append(pastille(couleur[n],n)));});
+    if(ch.soutien.length){ligne.append(el('span','en soutien :','sub'));ch.soutien.forEach(n=>ligne.append(pastille(couleur[n],n)));}
+    l.append(ligne);});
+}
+function tableauJetons(titre,colonne,lignes,cles){
+  const t=el('table'),h=el('tr');h.append(el('th',titre));['Entrée','Sortie','Écriture cache','Lecture cache'].forEach(x=>h.append(el('th',x,'num')));t.append(h);
+  lignes.forEach(x=>{const tr=el('tr');tr.append(el('td',cles(x)));['entree','sortie','ecriture','lecture'].forEach(k=>tr.append(el('td',(x[k]||0).toLocaleString('fr-FR'),'num')));t.append(tr);});
+  return t;
+}
+function rendreJetons(d){
+  $('jetons').replaceChildren(
+    tableauJetons('Jour','jour',[...d.jours,{jour:'Total',...d.total}],x=>x.jour),
+    tableauJetons('Modèle','modele',d.modeles,x=>x.modele),
+    tableauJetons('Session · projet · dernier jour','session',d.sessions,x=>x.session.slice(0,8)+' · '+x.projet+' · '+x.dernier));
+}
+const lire=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
+function charger(){
+  lire('/api/etat').then(rendre).catch(()=>$('erreur').textContent='Erreur de lecture des états');
+  lire('/api/jetons').then(rendreJetons).catch(()=>$('jetons').textContent='Erreur de lecture des journaux');
+}
+charger();
+</script></body></html>
