@@ -143,5 +143,13 @@ class ChoixManuel(Base):
             self.assertEqual(self.projets(choix), "SITE", choix)
 
 
+    def test_groupe_multisujets_dans_les_jetons_seulement(self):
+        self.ecrire("-r-zeta/t.jsonl", ligne("b"))                 # session sans aucun choix
+        self.assertEqual(self.projets({"s": "MULTISUJETS"}), "MULTISUJETS")
+        r = jetons.resumer(self.base, JOUR, "-r-zeta", self.DOSSIERS, racine="/r/zeta", choix={"s": "MULTISUJETS"})
+        self.assertEqual({p["projet"] for p in r["projets"]}, {"MULTISUJETS", "non attribué"})
+        import zeta_projets                                        # le tableau des projets ne change pas
+        self.assertNotIn("MULTISUJETS", [p["nom"] for p in zeta_projets.configuration()["projets"]])
+
 if __name__ == "__main__":
     unittest.main()

@@ -14,6 +14,7 @@ NB_JOURS = 7
 OUTILS_ECRITURE = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 IGNORES = "RAPPORT_SESSION_"                                  # imposés par un hook à toute session : aucun indice
 SANS_PROJET = "non attribué"
+GROUPES = {"MULTISUJETS"}                                     # choix manuel seulement, hors tableau des projets
 CACHE = {}                                                    # chemin -> (mtime, taille, messages, écritures)
 
 
@@ -116,7 +117,7 @@ def resumer(base, aujourdhui, slug, noms, racine=None, formes=None, choix=None):
             if ident not in uniques or quand < uniques[ident][0]:
                 uniques[ident] = (quand, modele, valeurs, dossier, session)
     choix = choix if isinstance(choix, dict) else {}          # réglage local mal formé : ignoré
-    connus = set(noms.values())
+    connus = set(noms.values()) | GROUPES
     jours = {(aujourdhui - timedelta(days=i)).isoformat(): {n: 0 for n, _ in CHAMPS} for i in range(NB_JOURS)}
     total, modeles, sessions = {n: 0 for n, _ in CHAMPS}, {}, {}
     for quand, modele, valeurs, _, session in uniques.values():
