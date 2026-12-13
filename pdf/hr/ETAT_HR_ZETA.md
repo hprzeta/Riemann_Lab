@@ -4,7 +4,7 @@
 - **Dernière action :** 21/11/2026 : instructions au modèle commun ; `ORGANISATION_FICHIERS.md` remplacé par la version du wiki (169 lignes, MAJ 18/10), déposée dans `A_DEPOSER/`.
 - **Chiffres clés :** Production **V17** ; dernier run mesuré (07/11/2026, distribué PC1+PC2) : T=10⁶, 1 747 146 zéros (attendus 1 747 144), Turing COMPLET.
 - **Point bloquant :** Aucun point bloquant propre au projet.
-- **Prochaine action :** règle `.claude/rules/cours.md` créée ; contenu pédagogique à reprendre : à confirmer avec hprzeta.
+- **Prochaine action :** contenu pédagogique à reprendre : à confirmer avec hprzeta.
 
 ## Fait
 | # | Action | Résultat |
@@ -14,6 +14,7 @@
 | 3 | §8 : Objectif 1 (calcul industriel, millions de zéros), Objectif 2, pédagogie, 7 skills | 🟢 |
 | 4 | Inventaire | 1 doc, 0 fichier, 58 conversations |
 | 5 | Valeurs sensibles (IP, MAC, DDNS, clés, e-mails, /home) | 🟢 aucune dans ORGANISATION_FICHIERS.md |
+| 6 | Règle `.claude/rules/cours.md` (commune MATH + HR) | 🟢 créée le 21/11 (commit 7c6bc09), sur la branche `Riemann_Lab_IA` seulement (absente de `main`, `Riemann_Lab_C`, `Riemann_Lab_Test`) ; vérifié sur GitHub le 12/12/2026 ; remplacée le 12/12 par `.claude/rules/hr.md` et `math.md` (commit `477ef2b`) |
 
 ## Écarts corrigés par la migration
 | Ancien texte | Nouveau |
@@ -33,6 +34,6 @@
 | D1 | Remplacer `ORGANISATION_FICHIERS.md` par la version actuelle du wiki (diff via prompt commun), puis supprimer l'ancienne copie | 🟢 validé → prompt commun |
 
 ## Reste ouvert
-- Règle `.claude/rules/cours.md` (commune MATH + HR) → prompt Claude Code commun.
+- Aucun.
 
-<sub>Mis à jour le 2026-11-21 · 38 lignes</sub>
+<sub>Mis à jour le 2026-12-13 · 39 lignes</sub>
