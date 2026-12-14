@@ -1,10 +1,10 @@
 # ETAT — projet MATOS ZETA
 
 ## État en bref
-- **Dernière action :** 14/12/2026 : R2 clos (inventaire du wiki corrigé d’après relevé, commit wiki `82ce842`) ; R1 et R3 clos ; SSD externe 2 To, 4 mini-caméras extérieures et onduleur autonome « en attente ».
-- **Chiffres clés :** SSD 3,8 To rejeté définitivement (f3probe : 0 octet utilisable, retourné au vendeur le 21/06/2026) ; Micron 256 Go en service pour le vault.
-- **Point bloquant :** aucun. Achats SSD, caméras et onduleur « en attente » et R4 ouvert : MATOS reste jaune.
-- **Prochaine action :** R4, lever les points non vérifiés du relevé ; aucun achat par Claude.
+- **Dernière action :** 14/12/2026 : R4 clos (disques, CUDA, réseau et rôles relevés) ; SSD vault sauvegardé le 14/12 ; R1 à R3 clos.
+- **Chiffres clés :** SSD 3,8 To rejeté définitivement (f3probe : 0 octet utilisable, retourné au vendeur le 21/06/2026) ; Micron 256 Go en service pour le vault, **à surveiller** (SMART PASSED, 105 blocs réalloués, 59950 erreurs non corrigées signalées, 89 % de vie restante).
+- **Point bloquant :** aucun. SSD vault à surveiller, R5 ouvert et achats « en attente » : MATOS reste jaune.
+- **Prochaine action :** R5, revoir le SMART du vault vers le 14/01/2027 et valider le diff du wiki ; aucun achat par Claude.
 
 > Rangé sous `claude/ETAT_MATOS_ZETA_20261214.md`. Point de départ de toute session (instructions §3.1).
 
@@ -23,6 +23,7 @@ Matériel du projet zêta : machines PC1 à PC5, stockage, alimentation et ondul
 | 14/12/2026 | R1 clos (réponse de hprzeta) : SSD externe 2 To (T7 Shield ou X9 Pro), 4 mini-caméras extérieures et onduleur autonome : pas encore achetés, **en attente**, à garder |
 | 14/12/2026 | R3 clos : règle `.claude/rules/matos.md` en place depuis le 21/11 (commit `7c6bc09`) |
 | 14/12/2026 | R2 clos : PC1 à PC5 relevés, wiki corrigé (commit wiki `82ce842`) ; points non vérifiés reportés en R4 |
+| 14/12/2026 | R4 clos : SMART, CUDA, réseau et rôles relevés ; sauvegarde du vault comparée et identique |
 
 ## Reste ouvert
 
@@ -31,7 +32,8 @@ Matériel du projet zêta : machines PC1 à PC5, stockage, alimentation et ondul
 | R1 | Résumer ici les choix faits (SSD du 21/06, caméras et onduleur du 08/07) : achetés, installés, abandonnés ? | **clos 14/12** : SSD, caméras, onduleur = en attente (pas encore achetés) |
 | R2 | Vérifier que l'inventaire matériel du wiki (STACK.md, Architecture-Cluster-Zeta) est à jour | **clos 14/12** : corrigé et publié (commit wiki `82ce842`) |
 | R3 | Règle Claude Code `.claude/rules/matos.md` | **clos 14/12** : règle en place (commit `7c6bc09`) |
-| R4 | Points non vérifiés du relevé : SSD vault, disque de clone, version CUDA, état SMART, rôles et débit réseau | à faire |
+| R4 | Points non vérifiés du relevé : SSD vault, disque de clone, version CUDA, état SMART, rôles et débit réseau | **clos 14/12** ; non vérifiable : SMART de PC2, PC3, PC5 (`smartctl` absent), débit direct PC1 vers PC2, PC3, PC5, débit entre machines filaires, santé globale du disque de clone (attributs seuls) |
+| R5 | Revoir le SMART du SSD vault vers le 14/01/2027 ; valider le diff du wiki (débit PC3, `python-flint` PC2, `dnsmasq` PC3, CUDA) | à faire |
 
 ## Décisions
 
@@ -41,4 +43,4 @@ Matériel du projet zêta : machines PC1 à PC5, stockage, alimentation et ondul
 | D2 | Tout disque est vérifié (f3probe, smartctl) avant usage ; aucun achat par Claude | adoptée 21/11 |
 
 ---
-<sub>Mis à jour le 2026-12-14 · 44 lignes</sub>
+<sub>Mis à jour le 2026-12-14 · 46 lignes</sub>

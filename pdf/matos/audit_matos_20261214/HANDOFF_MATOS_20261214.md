@@ -1,10 +1,12 @@
 # HANDOFF MATOS — 14/12/2026
 
 ## État
-- **R1, R2 et R3 clos.** État à jour : `pdf/matos/ETAT_MATOS_ZETA.md` (44 lignes).
-- **R2** : PC1 à PC5 relevés ; wiki corrigé et publié (commit wiki `82ce842`, pages `Architecture-Cluster-Zeta.md` et `STACK.md`).
-- **R4 ouvert** : SSD vault, disque de clone, version CUDA, état SMART, rôles et débit réseau non vérifiés.
-- **MATOS reste jaune** : R4 ouvert, achats SSD, caméras et onduleur « en attente ».
+- **R1 à R4 clos.** État à jour : `pdf/matos/ETAT_MATOS_ZETA.md` (46 lignes).
+- **SSD vault à surveiller** : SMART PASSED mais blocs réalloués et erreurs non corrigées ; sauvegardé et comparé le 14/12.
+- **R5 ouvert** : revoir le SMART du vault vers le 14/01/2027 ; valider le diff du wiki (débit PC3, `python-flint` PC2, `dnsmasq` PC3, CUDA).
+- **MATOS reste jaune.**
+- **Non vérifiable** : SMART de PC2, PC3, PC5 ; débit direct PC1 vers PC2, PC3, PC5 ; débit entre machines filaires ; santé globale du disque de clone.
+- **Pour le projet BACKUP** : dernière sauvegarde nocturne vers PC3 au journal le 29/11.
 
 ## Résultat de R2 (détail du relevé : `RAPPORT_R2_MATOS_20261214.md`, en local)
 
@@ -26,10 +28,11 @@
 | après 06h05 | Relevé de PC1 à PC5, rapport et HANDOFF ; premier commit poussé (`10cb6f3`) |
 | avant 06h33 | Wiki corrigé, commité et poussé (`82ce842`) |
 | 06h33 | État : R2 clos, R4 ouvert |
+| après 06h33 | R4 relevé et clos, R5 ouvert ; détail en local (`RAPPORT_R4_MATOS_20261214.md`) |
 
 ## À faire
-1. R4 : brancher le SSD vault et le disque de clone, relever CUDA et SMART.
-2. « go push » : commit local de la clôture de R2 à pousser. Le rapport R2 reste en local.
+1. R5 : SMART du vault vers le 14/01/2027.
+2. R5 : valider ou non le diff du wiki (section 6 du rapport R4).
 
 ---
-<sub>Mis à jour le 2026-12-14 · 35 lignes</sub>
+<sub>Mis à jour le 2026-12-14 · 38 lignes</sub>
