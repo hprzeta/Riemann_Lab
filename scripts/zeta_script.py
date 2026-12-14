@@ -62,6 +62,9 @@ LIBELLES = {
     "zeta-inventaire": "Faire l'inventaire du cluster.",
     "zeta-rag": "Menu du RAG (base de connaissances locale).",
     "zeta-backup-horsgit": "Sauvegarder les fichiers hors dépôt git.",
+    "zeta-backup-tout": "Sauvegarder maintenant : PC1 vers PC3, puis PC3 vers ProtonDrive.",
+    "zeta-backup-pc3": "Sauvegarder maintenant : PC1 vers PC3 seulement.",
+    "zeta-backup-proton": "Sauvegarder maintenant : PC3 vers ProtonDrive seulement.",
     "zeta-capture-conv": "Enregistrer la session du terminal (avant claude).",
     "zeta-convert-jsontomd": "Convertir une session Claude Code en Markdown masqué.",
     "zeta-export-claudeai": "Exporter l'état du projet masqué pour claude.ai.",
@@ -105,7 +108,7 @@ LIBELLES = {
 
 # Alias à confirmer avec un avertissement renforcé (sudo, runs lourds, écritures disque)
 SENSIBLES = {"zeta-scan-tel", "zeta-clone", "zeta-turbo-on", "zeta-turbo-off", "zeta-run",
-             "zeta-distribute", "zeta-update", "zeta-backup-horsgit",
+             "zeta-distribute", "zeta-update", "zeta-backup-horsgit", "zeta-backup-tout", "zeta-backup-pc3", "zeta-backup-proton",
              "zeta-cle-installer", "zeta-diag-stop",
              "zeta-wg-auto", "zeta-vpn-on", "zeta-vpn-off"}   # tunnel WireGuard : sudo / modifie wg0   # (01/12/2026) clé API ; arrêt d'un processus
 

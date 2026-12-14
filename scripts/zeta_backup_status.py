@@ -44,12 +44,12 @@ def _hotes_bs():
         raise SystemExit(f"Fichier d'adresses absent : {chemin}")
 H = _hotes_bs()
 
-PC3_HOST = H["ZETA_PC3"]
+PC3_HOST = "zeta-backup"  # alias SSH : direct à la maison, via PC4 sinon
 PC3_USER = "pjexosql"
 PC3_KEY = "~/.ssh/id_acer"
 PC3_BACKUP_DIR = "/home/pjexosql/backup"
 PC3_RCLONE_LOG = "/home/pjexosql/rclone_cron.log"
-SSH_TIMEOUT = 12
+SSH_TIMEOUT = 40
 
 PC1_SYSLOG_PATHS = ["/var/log/syslog", "/var/log/syslog.1"]
 
@@ -60,7 +60,7 @@ def ssh_pc3(remote_cmd, timeout=SSH_TIMEOUT):
     """Exécute une commande sur PC3 en tant que pjexosql. Retourne (stdout, ok)."""
     key = os.path.expanduser(PC3_KEY)
     args = [
-        "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6",
+        "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20",
         "-i", key, "{}@{}".format(PC3_USER, PC3_HOST), remote_cmd,
     ]
     try:
@@ -104,7 +104,7 @@ def check_pc1_cron_triggers(dates):
         try:
             with open(path, "r", errors="ignore") as f:
                 for line in f:
-                    if "CRON" in line and "rsync" in line and "id_acer" in line and "backup" in line:
+                    if "CRON" in line and ("zeta_backup_now.sh pc3" in line or ("rsync" in line and "id_acer" in line and "backup" in line)):
                         # Format syslog : 2026-08-05T01:50:01...
                         m = re.match(r"^(\d{4}-\d{2}-\d{2})T", line)
                         if m:
