@@ -1,12 +1,12 @@
 # ETAT — projet MATOS ZETA
 
 ## État en bref
-- **Dernière action :** 21/11/2026 : instructions créées au modèle commun ; recommandations SSD externe ajoutées depuis ZETA FORMATION.
+- **Dernière action :** 14/12/2026 : R1 clos (réponse de hprzeta) ; SSD externe 2 To, 4 mini-caméras extérieures et onduleur autonome : pas encore achetés, « en attente » ; R3 clos (règle `.claude/rules/matos.md`, commit `7c6bc09`).
 - **Chiffres clés :** SSD 3,8 To rejeté définitivement (f3probe : 0 octet utilisable, retourné au vendeur le 21/06/2026) ; Micron 256 Go en service pour le vault.
-- **Point bloquant :** R1 : choix du 21/06 et du 08/07 (SSD, caméras, onduleur) achetés, installés ou abandonnés : à confirmer avec hprzeta.
+- **Point bloquant :** aucun (R1 et R3 clos le 14/12). Achats SSD, caméras et onduleur « en attente » : MATOS reste jaune tant que R2 est ouvert.
 - **Prochaine action :** R2, vérifier l'inventaire matériel du wiki (STACK.md, Architecture-Cluster-Zeta) ; aucun achat par Claude.
 
-> Rangé sous `claude/ETAT_MATOS_ZETA_20261121.md`. Point de départ de toute session (instructions §3.1).
+> Rangé sous `claude/ETAT_MATOS_ZETA_20261214.md`. Point de départ de toute session (instructions §3.1).
 
 ## Objet
 
@@ -20,14 +20,16 @@ Matériel du projet zêta : machines PC1 à PC5, stockage, alimentation et ondul
 | 08/07/2026 | 3 conversations : caméras de surveillance extérieure avec contrôle à distance, onduleur autonome (résultats non repris ici) |
 | 21/11/2026 | Instructions créées selon le modèle commun (le projet n'en avait pas) |
 | 21/11/2026 | Inventaire : 0 document au départ ; recommandations SSD ajoutées depuis ZETA FORMATION |
+| 14/12/2026 | R1 clos (réponse de hprzeta) : SSD externe 2 To (T7 Shield ou X9 Pro), 4 mini-caméras extérieures et onduleur autonome : pas encore achetés, **en attente**, à garder |
+| 14/12/2026 | R3 clos : règle `.claude/rules/matos.md` en place depuis le 21/11 (commit `7c6bc09`) |
 
 ## Reste ouvert
 
 | N° | Point | Statut |
 |---|---|---|
-| R1 | Résumer ici les choix faits (SSD du 21/06, caméras et onduleur du 08/07) : achetés, installés, abandonnés ? | à faire avec hprzeta |
+| R1 | Résumer ici les choix faits (SSD du 21/06, caméras et onduleur du 08/07) : achetés, installés, abandonnés ? | **clos 14/12** : SSD, caméras, onduleur = en attente (pas encore achetés) |
 | R2 | Vérifier que l'inventaire matériel du wiki (STACK.md, Architecture-Cluster-Zeta) est à jour | à faire |
-| R3 | Règle Claude Code `.claude/rules/matos.md` | prompt commun en fin de migration |
+| R3 | Règle Claude Code `.claude/rules/matos.md` | **clos 14/12** : règle en place (commit `7c6bc09`) |
 
 ## Décisions
 
@@ -37,4 +39,4 @@ Matériel du projet zêta : machines PC1 à PC5, stockage, alimentation et ondul
 | D2 | Tout disque est vérifié (f3probe, smartctl) avant usage ; aucun achat par Claude | adoptée 21/11 |
 
 ---
-<sub>Mis à jour le 2026-11-21 · 40 lignes</sub>
+<sub>Mis à jour le 2026-12-14 · 42 lignes</sub>
