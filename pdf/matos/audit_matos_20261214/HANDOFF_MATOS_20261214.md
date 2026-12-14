@@ -1,10 +1,10 @@
 # HANDOFF MATOS — 14/12/2026
 
 ## État
-- **R1 à R4 clos.** État à jour : `pdf/matos/ETAT_MATOS_ZETA.md` (46 lignes).
-- **SSD vault à surveiller** : SMART PASSED mais blocs réalloués et erreurs non corrigées ; sauvegardé et comparé le 14/12.
-- **R5 ouvert** : revoir le SMART du vault vers le 14/01/2027 ; valider le diff du wiki (débit PC3, `python-flint` PC2, `dnsmasq` PC3, CUDA).
-- **MATOS reste jaune.**
+- **R1 à R5 clos, aucun point ouvert.** État à jour : `pdf/matos/ETAT_MATOS_ZETA.md` (57 lignes).
+- **Wiki** corrigé et publié en deux commits (`82ce842`, `f65034e`).
+- **Rappel** : contrôle SMART du SSD vault le 14/01/2027 (programmé dans claude.ai).
+- **Achats « en attente »**, hors points ouverts.
 - **Non vérifiable** : SMART de PC2, PC3, PC5 ; débit direct PC1 vers PC2, PC3, PC5 ; débit entre machines filaires ; santé globale du disque de clone.
 - **Pour le projet BACKUP** : dernière sauvegarde nocturne vers PC3 au journal le 29/11.
 
@@ -16,7 +16,7 @@
 | Architecture : PC2 annoncé avec un disque IDE (les deux sont SATA) | corrigé |
 | Architecture : PC3 annoncé en Ubuntu 14.04 à quatre endroits (16.04.7 réel) | corrigé |
 | Disques système de PC1 et PC5 non annoncés ; processeur de PC5 imprécis | complété |
-| Points non vérifiés | reportés en R4 |
+| Points non vérifiés | relevés en R4 |
 
 ## Changements horodatés
 
@@ -29,10 +29,10 @@
 | avant 06h33 | Wiki corrigé, commité et poussé (`82ce842`) |
 | 06h33 | État : R2 clos, R4 ouvert |
 | après 06h33 | R4 relevé et clos, R5 ouvert ; détail en local (`RAPPORT_R4_MATOS_20261214.md`) |
+| après R4 | R5 clos : second commit wiki (`f65034e`) |
 
 ## À faire
-1. R5 : SMART du vault vers le 14/01/2027.
-2. R5 : valider ou non le diff du wiki (section 6 du rapport R4).
+1. 14/01/2027 : contrôle SMART du SSD vault.
 
 ---
 <sub>Mis à jour le 2026-12-14 · 38 lignes</sub>
