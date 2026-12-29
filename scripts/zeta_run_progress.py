@@ -272,6 +272,12 @@ def jetons_workers(principaux, rescans):
     return jp, jr
 
 
+def jetons_scan(scans):
+    """Jetons pendant la phase de scan (aucune ligne « zéro #N » encore) : « W0:scan 22% », triés par id.
+    Reprend le même ordre que jetons_workers (W0..W(n-1)). Vide si aucun worker n'a signalé de scan."""
+    return [f"W{i}:scan {pct}%" for i, (_, pct) in enumerate(sorted(scans.items()))]
+
+
 def envelopper(prefixe, jetons, largeur):
     """Répartit les jetons en lignes de `largeur` caractères au plus (retour à la ligne par groupes,
     sans couper un jeton) ; les lignes suivantes sont indentées sous le premier jeton."""
@@ -291,11 +297,20 @@ def envelopper(prefixe, jetons, largeur):
 
 
 def dessiner_detail(stdscr, row, h, w, groupes):
-    """Dessine « Détail workers » ; groupes = [(nom, principaux, rescans, couleur)]. Retourne la ligne suivante."""
+    """Dessine « Détail workers » ; groupes = [(nom, principaux, rescans, couleur, scans)].
+    scans = {worker: pct} issu de parse_scan_progress : affiché tant qu'aucun zéro n'est compté
+    (phase de scan silencieuse du moteur v17). Retourne la ligne suivante."""
     stdscr.addstr(row, 2, "Détail workers (count @ t — elapsed)", curses.color_pair(PAIR["fg"]) | curses.A_BOLD)
     row += 1
-    for name, principaux, rescans, cp in groupes:
+    for name, principaux, rescans, cp, scans in groupes:
         jp, jr = jetons_workers(principaux, rescans)
+        if not jp and not jr:
+            if scans is None:                       # pas de log pour ce groupe (ex. PC2 en run solo)
+                jp = ["non utilisé pour ce run"]
+            elif scans:                             # phase de scan : pourcentage par worker
+                jp = jetons_scan(scans)
+            else:                                   # log présent mais aucune ligne de scan
+                jp = ["phase de scan en cours (pas de % disponible)"]
         blocs = [(f"{name}: ", jp)]
         if jr:
             blocs.append((f"{name} rescan: ", jr))
@@ -533,7 +548,10 @@ def draw(stdscr):
                 break
 
         if show_detail and row < h - 3:
-            row = dessiner_detail(stdscr, row, h, w, (("PC1", w1, r1, PAIR["pc1"]), ("PC2", w2, r2, PAIR["pc2"])))
+            scans1 = parse_scan_progress(pc1_log) if pc1_log else None     # None = pas de log : groupe non utilisé
+            scans2 = parse_scan_progress(pc2_log) if pc2_log else None
+            row = dessiner_detail(stdscr, row, h, w, (("PC1", w1, r1, PAIR["pc1"], scans1),
+                                                      ("PC2", w2, r2, PAIR["pc2"], scans2)))
 
         footer = " zeta_run_progress.py · hprzeta · q=quitter d=détail r=rapport "
         try:
