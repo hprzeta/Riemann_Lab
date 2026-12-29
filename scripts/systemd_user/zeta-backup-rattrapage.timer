@@ -1,0 +1,12 @@
+[Unit]
+Description=Copie PC1 vers PC3 à 01:50, rattrapée au démarrage suivant si PC1 était éteint
+
+[Timer]
+OnCalendar=*-*-* 01:50:00
+# Persistent : si l'heure a été manquée (PC1 éteint), lance dès le prochain démarrage de la session
+Persistent=true
+AccuracySec=1min
+Unit=zeta-backup-rattrapage.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=Copie PC1 vers PC3 (rattrapage si PC1 était éteint à 01:50)
+After=network-online.target
+# Au plus 6 relances par jour (voir Restart ci-dessous)
+StartLimitIntervalSec=1d
+StartLimitBurst=6
+
+[Service]
+Type=oneshot
+ExecStart=%h/projet_zeta/scripts/systemd_user/zeta_backup_rattrapage.sh
+# Même journal que le cron : zeta-backup-status le lit déjà
+StandardOutput=append:%h/rsync_cron.log
+StandardError=append:%h/rsync_cron.log
+# Ne pas gêner le poste juste après le démarrage
+Nice=10
+IOSchedulingClass=idle
+# Les 5 dossiers + 10 min d'attente de PC3 : large marge
+TimeoutStartSec=3h
+# Relance 30 min plus tard si PC3 est injoignable ou si une copie échoue
+Restart=on-failure
+RestartSec=30min
